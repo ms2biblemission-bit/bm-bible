@@ -90,7 +90,6 @@ window.scrollTo(0,0);
 function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
 u();setInterval(u,1000);
 
-// --- 66 పుస్తకాలు - English పేరు కూడా ఉంది - API కోసం ---
 let books=[
 {eng:"Genesis",name:"ఆదికాండము",ch:50},{eng:"Exodus",name:"నిర్గమకాండము",ch:40},
 {eng:"Leviticus",name:"లేవీయకాండము",ch:27},{eng:"Numbers",name:"సంఖ్యాకాండము",ch:36},
@@ -140,8 +139,6 @@ document.getElementById('bibleView').innerHTML="";
 window.scrollTo(0,0);
 }
 function searchBook(v){renderBooks(v)}
-
-// FIX 1: పుస్తకం నొక్కగానే - పాత లిస్ట్ మాయం - నెంబర్లు పైనే వస్తాయి!
 function openBook(i){
 let b=books[i];
 document.getElementById('bookList').style.display='none';
@@ -152,41 +149,61 @@ document.getElementById('bibleView').innerHTML=`<div class="card"><button class=
 window.scrollTo(0,0);
 }
 
-// FIX 2: సరైన API - bible-api.com - తెలుగులో వస్తుంది!
-async function openChapter(i,c){
-let b=books[i];
-document.getElementById('bibleView').innerHTML=`<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`;
-window.scrollTo(0,0);
+// --- కొత్తది - నేను సరిచేసిన భాగం ఇదే ---
+let teluguID = null;
+async function getTeluguID(){
+if(teluguID) return teluguID;
 try{
-let q = encodeURIComponent(b.eng + " " + c);
-let res = await fetch("https://bible-api.com/"+q+"?translation=telugu");
-let data = await res.json();
-let html=`<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b style="font-size:22px">${b.name} - ${c} అధ్యాయం</b><br><br>`;
-if(data.verses && data.verses.length){
-data.verses.forEach(v=>{
-html+=`<div class="v"><b>${v.verse}</b>${v.text}</div>`;
-});
-}else if(data.text){
-html+=`<div class="v">${data.text}</div>`;
-}else{
-throw new Error("no verses");
+let r = await fetch("https://bible.helloao.org/api/available_translations.json");
+let d = await r.json();
+let list = d.translations || d;
+let found = list.find(t =>
+(t.language && String(t.language).toLowerCase().includes("tel")) ||
+(t.englishName && String(t.englishName).toLowerCase().includes("telugu")) ||
+(t.name && String(t.name).includes("తెలుగు"))
+);
+if(found){ teluguID = found.id; }
+}catch(e){}
+if(!teluguID) teluguID = "BSB";
+return teluguID;
 }
-html+=`<br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
-document.getElementById('bibleView').innerHTML=html;
-}catch(e){
-// Backup: 2వ లింక్ ప్రయత్నం
+async function openChapter(i,c){
+let b = books[i];
+document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`;
+window.scrollTo(0,0);
+let codeMap = {"Genesis":"GEN","Exodus":"EXO","Leviticus":"LEV","Numbers":"NUM","Deuteronomy":"DEU","Joshua":"JOS","Judges":"JDG","Ruth":"RUT","1 Samuel":"1SA","2 Samuel":"2SA","1 Kings":"1KI","2 Kings":"2KI","1 Chronicles":"1CH","2 Chronicles":"2CH","Ezra":"EZR","Nehemiah":"NEH","Esther":"EST","Job":"JOB","Psalms":"PSA","Proverbs":"PRO","Ecclesiastes":"ECC","Song of Solomon":"SNG","Isaiah":"ISA","Jeremiah":"JER","Lamentations":"LAM","Ezekiel":"EZK","Daniel":"DAN","Hosea":"HOS","Joel":"JOL","Amos":"AMO","Obadiah":"OBA","Jonah":"JON","Micah":"MIC","Nahum":"NAM","Habakkuk":"HAB","Zephaniah":"ZEP","Haggai":"HAG","Zechariah":"ZEC","Malachi":"MAL","Matthew":"MAT","Mark":"MRK","Luke":"LUK","John":"JHN","Acts":"ACT","Romans":"ROM","1 Corinthians":"1CO","2 Corinthians":"2CO","Galatians":"GAL","Ephesians":"EPH","Philippians":"PHP","Colossians":"COL","1 Thessalonians":"1TH","2 Thessalonians":"2TH","1 Timothy":"1TI","2 Timothy":"2TI","Titus":"TIT","Philemon":"PHM","Hebrews":"HEB","James":"JAS","1 Peter":"1PE","2 Peter":"2PE","1 John":"1JN","2 John":"2JN","3 John":"3JN","Jude":"JUD","Revelation":"REV"};
+let code = codeMap[b.eng] || "GEN";
 try{
-let q2 = encodeURIComponent(b.eng + " " + c);
-let res2 = await fetch("https://bible-api.com/"+q2+"?translation=cherokee");
-let data2 = await res2.json();
-let html=`<div class="card"><b>${b.name} - ${c}</b><br><br>`;
-if(data2.verses){
-data2.verses.forEach(v=>{html+=`<div class="v"><b>${v.verse}</b>${v.text}</div>`});
-html+=`</div>`;
-document.getElementById('bibleView').innerHTML=html;
-}else throw new Error("fail");
+let tid = await getTeluguID();
+let res = await fetch(`https://bible.helloao.org/api/${tid}/${code}/${c}.simple.json`);
+if(!res.ok) throw new Error("fail");
+let data = await res.json();
+let verses = [];
+if(data.verses) verses = data.verses;
+else if(data.chapter && data.chapter.verses) verses = data.chapter.verses;
+else if(Array.isArray(data)) verses = data;
+let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b style="font-size:22px">${b.name} - ${c} అధ్యాయం</b><br><br>`;
+if(verses.length){
+verses.forEach((v, idx)=>{
+let num = v.number || v.verse || v.verseNumber || (idx+1);
+let txt = v.text || "";
+if(typeof v === "string"){ txt = v; num = idx+1; }
+txt = String(txt).replace(/<[^>]*>/g, "");
+html += `<div class="v"><b>${num}</b> ${txt}</div>`;
+});
+}else{ throw new Error("no verses"); }
+html += `<br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
+document.getElementById('bibleView').innerHTML = html;
+}catch(e){
+try{
+let res2 = await fetch(`https://bible-api.com/${encodeURIComponent(b.eng + " " + c)}?translation=web`);
+let d2 = await res2.json();
+let html = `<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><small>తెలుగు దొరకలేదు - English లో చూపిస్తున్నాను</small><br><br>`;
+d2.verses.forEach(v=>{ html += `<div class="v"><b>${v.verse}</b> ${v.text}</div>`; });
+html += `</div>`;
+document.getElementById('bibleView').innerHTML = html;
 }catch(e2){
-document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ వచనాలు రాలేదు అండీ! నెట్ ఆన్ లో ఉందా చూడండి. మళ్ళీ నెంబర్ నొక్కండి.<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
+document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది అండీ! 5 సెకన్లు ఆగి మళ్ళీ నొక్కండి.<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`;
 }
 }
 window.scrollTo(0,0);
