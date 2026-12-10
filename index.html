@@ -13,11 +13,11 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:sans-serif;background:#0A1A5C}
-.app{max-width:480px;margin:auto;background:#0A1A5C}
-.top{display:flex;background:#7A0C1D;justify-content:space-around;padding:14px 0 0;text-align:center}
-.top div{flex:1;font-size:20px;font-weight:bold;color:#fff;padding-bottom:12px}
-.top div.active{color:#FFD54F;border-bottom:4px solid #FFD54F}
-.top span{font-size:30px;display:block}
+.app{max-width:480px;margin:auto;background:#0A1A5C;min-height:100vh}
+.top{display:flex;background:#7A0C1D;text-align:center}
+.top button{flex:1;background:none;border:0;color:#fff;font-size:15px;font-weight:bold;padding:12px 2px 10px;cursor:pointer}
+.top button.active{color:#FFD54F;border-bottom:4px solid #FFD54F}
+.top span{font-size:28px;display:block}
 .main-img{width:100%;display:block;max-height:520px;object-fit:cover}
 .title{text-align:center;padding:14px 10px 0}
 .title h1{color:#F5D67B;font-size:32px;margin:0}
@@ -29,18 +29,81 @@ body{margin:0;font-family:sans-serif;background:#0A1A5C}
 .date{text-align:center;color:#fff;font-size:16px;font-weight:bold;line-height:1.6;padding:14px 0}
 .home{background:#22B573;color:#fff;border:0;width:140px;height:140px;border-radius:50%;font-size:22px;font-weight:bold;display:block;margin:0 auto 20px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
 .home span{font-size:56px;display:block}
+.page{display:none;padding:15px 12px 20px}
+.page h2{color:#FFD54F;text-align:center;margin:5px 0 15px;font-size:26px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;color:#222;line-height:1.7;font-size:18px}
+.card b{color:#7A0C1D}
+audio{width:100%;margin-top:8px}
+.back{background:#22B573;color:#fff;border:0;padding:12px 22px;border-radius:25px;font-size:17px;font-weight:bold;display:block;margin:15px auto}
 </style>
 </head>
 <body>
 <div class="app">
-<div class="top"><div class="active"><span>🎧</span>ఆడియో బైబిల్</div><div><span>🙏</span>ప్రార్థన</div><div><span>•••</span>మరిన్ని</div></div>
+<div class="top">
+<button id="btn-home" class="active" onclick="showPage('home',this)"><span>🏠</span>హోమ్</button>
+<button id="btn-audio" onclick="showPage('audio',this)"><span>🎧</span>ఆడియో బైబిల్</button>
+<button id="btn-prayer" onclick="showPage('prayer',this)"><span>🙏</span>ప్రార్థన</button>
+<button id="btn-songs" onclick="showPage('songs',this)"><span>🎵</span>పాటలు</button>
+<button id="btn-verse" onclick="showPage('verse',this)"><span>📖</span>వాక్యం</button>
+</div>
+
+<!-- HOME -->
+<div id="page-home">
 <img class="main-img" src="jesus.jpg">
 <div class="title"><h1>BM Mahimasannidhi Bible</h1><p>బి.ఎమ్. మహిమ సన్నిధి బైబిల్</p></div>
 <div class="verse"><b>📖 ఈరోజు వాక్యం</b><p>యోహాను 2 : 5<br>ఆయన మీతో చెప్పునది చేయుడి</p><small>— యోహాను 2:5</small></div>
 <div class="date" id="dateLine"></div>
-<button class="home"><span>🏠</span>హోమ్</button>
+<button class="home" onclick="showPage('audio',document.getElementById('btn-audio'))"><span>🎧</span>ఆడియో బైబిల్</button>
+</div>
+
+<!-- AUDIO -->
+<div id="page-audio" class="page">
+<h2>🎧 ఆడియో బైబిల్</h2>
+<div class="card"><b>యోహాను 3:16</b><br>దేవుడు లోకమును ఎంతో ప్రేమించెను.<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
+<div class="card"><b>కీర్తన 23</b><br>యెహోవా నా కాపరి, నాకు లేమి కలుగదు.<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio></div>
+<div class="card">మీ సొంత ఆడియో ఉంటే నాకు పంపండి, ఇక్కడ పెట్టి ఇస్తాను.</div>
+<button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
+</div>
+
+<!-- PRAYER -->
+<div id="page-prayer" class="page">
+<h2>🙏 ప్రార్థన</h2>
+<div class="card"><b>ఉదయ ప్రార్థన</b><br>ప్రభువా యేసయ్యా, ఈ రోజు మా కుటుంబాన్ని దీవించు. శాంతి, ఆరోగ్యం, సంతోషం ఇవ్వు. ఆమేన్.</div>
+<div class="card"><b>మా తండ్రి ప్రార్థన</b><br>మా తండ్రీ పరలోకమందున్నవాడా, నీ నామము పరిశుద్ధపరచబడును గాక. నీ రాజ్యము వచ్చును గాక. ఆమేన్.</div>
+<div class="card"><b>కుటుంబ ప్రార్థన</b><br>యేసయ్యా, మా పిల్లలను, మా ఇంటిని కాపాడు. అన్ని బాధలు తొలగించు. ఆమేన్.</div>
+<button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
+</div>
+
+<!-- SONGS -->
+<div id="page-songs" class="page">
+<h2>🎵 పాటలు</h2>
+<div class="card"><b>1. యేసయ్యా నా ప్రాణమా</b><br>నీవే నా ఆధారము, నీవే నా జీవము</div>
+<div class="card"><b>2. మహిమ సన్నిధిలో</b><br>నిన్ను ఆరాధింతును, నా యేసయ్యా</div>
+<div class="card"><b>3. నీ కృప చాలునయ్యా</b><br>నీ ప్రేమే చాలునయ్యా, నా జీవితమంతా</div>
+<div class="card"><b>4. హల్లెలూయా పాడెదము</b><br>యేసు రాజుకు స్తోత్రము, మహిమ రాజుకు స్తోత్రము</div>
+<button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
+</div>
+
+<!-- VERSE -->
+<div id="page-verse" class="page">
+<h2>📖 వాక్యం</h2>
+<div class="card"><b>యోహాను 14:6</b><br>"నేను మార్గమును, సత్యమును, జీవమును"</div>
+<div class="card"><b>యోహాను 3:16</b><br>"దేవుడు లోకమును ఎంతో ప్రేమించెను"</div>
+<div class="card"><b>కీర్తన 23:1</b><br>"యెహోవా నా కాపరి, నాకు లేమి కలుగదు"</div>
+<div class="card"><b>యోహాను 2:5</b><br>"ఆయన మీతో చెప్పునది చేయుడి"</div>
+<button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
+</div>
+
 </div>
 <script>
+function showPage(id,btn){
+['home','audio','prayer','songs','verse'].forEach(x=>{
+document.getElementById('page-'+x).style.display = (x===id ? 'block' : 'none');
+});
+document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+window.scrollTo(0,0);
+}
 function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
 u();setInterval(u,1000);
 </script>
