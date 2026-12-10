@@ -43,9 +43,11 @@ body{margin:0;font-family:sans-serif;background:#FFF8E1}
 .chap button{background:#FFD54F;border:0;width:52px;height:52px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
 .back{background:#22B573;color:#fff;border:0;padding:12px 22px;border-radius:25px;font-size:17px;font-weight:bold;display:block;margin:15px auto;cursor:pointer}
 input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #FFD54F;font-size:17px;margin-bottom:12px;background:#fff}
-.v{padding:10px 0;border-bottom:1px solid #eee;font-size:19px;line-height:1.7;color:#222}
+.v{padding:12px 8px;border-bottom:1px solid #eee;font-size:19px;line-height:1.7;color:#222;cursor:pointer;border-radius:8px}
+.v:active{background:#FFF3C4}
 .v b{color:#7A0C1D;margin-right:6px}
 .v .en{color:#666;font-size:16px;display:block;margin-top:4px}
+.v .mark{color:#E91E63;font-size:16px}
 .para{font-size:19px;line-height:1.9;color:#222}
 .para b{color:#7A0C1D}
 .nav{display:flex;gap:8px;margin:12px 0}
@@ -60,6 +62,16 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #FFD54F
 .verbar label{font-weight:bold;color:#222;font-size:15px}
 .summary{background:#FFF3C4;border:2px solid #D4AF37;border-radius:12px;padding:14px;margin:10px 0;font-size:17px;line-height:1.8;color:#222}
 .summary b{color:#7A0C1D}
+.swipeHint{text-align:center;color:#999;font-size:13px;margin:6px 0}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:999;display:none;align-items:flex-end;justify-content:center}
+.modalBox{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px;padding-bottom:30px}
+.modalBox h3{color:#7A0C1D;margin:0 0 10px;text-align:center}
+.modalBox p{font-size:19px;line-height:1.7;color:#222}
+.modalBox button{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;font-weight:bold;margin-top:8px;cursor:pointer}
+.btnSave{background:#FFD54F}
+.btnShare{background:#22B573;color:#fff}
+.btnCopy{background:#7A0C1D;color:#fff}
+.btnClose{background:#eee}
 </style>
 </head>
 <body>
@@ -104,7 +116,6 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #FFD54F
 <div id="analysisView"></div>
 </div>
 </div>
-<div id="bookmarkBox"></div>
 <div id="searchBox"><input id="searchInput" placeholder="🔍 పుస్తకం వెతకండి... ఉదా: యోహాను" oninput="searchBook(this.value)"></div>
 <div id="bookList"></div>
 <div id="bibleView"></div>
@@ -129,7 +140,21 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #FFD54F
 <div class="appcard"><b>📖 BM Bible - ఈ App</b><br>పాత తెలుగు బైబిల్ - రోజువారీ వాక్యం - ఆడియో + బుక్ మార్క్.<br><a href="https://ms2biblemission-bit.github.io/bm-bible/" target="_blank">✅ ఇదే App లో ఉన్నారు</a></div>
 <div class="appcard"><b>⛪ BM Mahimasannidhi</b><br>మన సంఘం - మహిమ సన్నిధి - ప్రార్థనలు, వాక్యం, సేవలు.<br><a href="https://ms2biblemission-bit.github.io/BMmahimasannidhi/" target="_blank">📱 App తెరవండి</a></div>
 <div class="card"><b>🙏 ప్రార్థన అవసరమా?</b><br>BM Mahimasannidhi App లో - ప్రార్థన అడగండి - మేము మీ కోసం ప్రార్థిస్తాము. ఆమేన్.</div>
+<h2 style="margin-top:20px">🔖 నా సేవ్ చేసినవి</h2>
+<div id="appsBookmarkBox"></div>
+<div id="appsSavedVersesBox"></div>
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
+</div>
+</div>
+
+<div id="verseModal" class="modal" onclick="if(event.target===this) closeVerseModal()">
+<div class="modalBox">
+<h3 id="verseModalTitle">📖 వచనం</h3>
+<p id="verseModalText"></p>
+<button class="btnSave" onclick="saveCurrentVerse()">🔖 వచనం సేవ్ చేయి</button>
+<button class="btnShare" onclick="shareCurrentVerse()">📤 వచనం షేర్ చేయి</button>
+<button class="btnCopy" onclick="copyCurrentVerse()">📋 కాపీ చేయి</button>
+<button class="btnClose" onclick="closeVerseModal()">❌ మూసివేయి</button>
 </div>
 </div>
 
@@ -138,12 +163,15 @@ let curVersion = localStorage.getItem('bm_version')||'te';
 if(curVersion==='analysis') curVersion='te';
 let curView = localStorage.getItem('bm_view')||'verse';
 let curBook = 0, curChap = 1;
+let curVersesTe = [], curVersesEn = [];
+let curVerseText = "", curVerseRef = "";
+let touchStartX = 0, touchStartY = 0;
 function showPage(id,btn){
 ['home','bible','audio','apps'].forEach(x=>{ document.getElementById('page-'+x).style.display = (x===id ? 'block' : 'none'); });
 document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));
 if(btn) btn.classList.add('active');
 window.scrollTo(0,0);
-if(id==='bible'){ if(curVersion==='analysis'){ showAnalysisBox(); } else { showBookmarks(); } }
+if(id==='apps'){ showAppsSaved(); }
 if(id==='home') showHomeBookmark();
 }
 function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
@@ -224,29 +252,18 @@ let books=[
 function showSummary(b){ return `<div class="summary"><b>📖 గ్రంథ విశ్లేషణ - ${b.name} - ${b.eng}</b><br><br><b>✍️ రచయిత :</b> ${b.author}<br><br><b>🎯 ఉద్దేశ్యము :</b> ${b.purpose}<br><br><b>⭐ ముఖ్య వాక్యం :</b> ${b.key}<br><br><b>📚 సారాంశం :</b> ${b.summary}</div>`; }
 function showAnalysisBox(){
   document.getElementById('analysisBox').style.display='block';
-  document.getElementById('bookmarkBox').style.display='none';
   document.getElementById('searchBox').style.display='none';
   document.getElementById('bookList').style.display='none';
   document.getElementById('bibleView').innerHTML="";
   let sel = document.getElementById('analysisBook');
-  if(!sel.options.length){
-    books.forEach((b,i)=>{ sel.innerHTML += `<option value="${i}">${b.name} - ${b.eng}</option>`; });
-  }
+  if(!sel.options.length){ books.forEach((b,i)=>{ sel.innerHTML += `<option value="${i}">${b.name} - ${b.eng}</option>`; }); }
   showAnalysis(parseInt(sel.value||'0'));
 }
-function showAnalysis(i){
-  document.getElementById('analysisView').innerHTML = showSummary(books[i]) + `<button class="back" onclick="curVersion='te';document.getElementById('versionSelect').value='te';changeVersion('te')">📖 ఈ పుస్తకం చదవండి</button>`;
-}
+function showAnalysis(i){ document.getElementById('analysisView').innerHTML = showSummary(books[i]) + `<button class="back" onclick="curVersion='te';document.getElementById('versionSelect').value='te';changeVersion('te')">📖 ఈ పుస్తకం చదవండి</button>`; }
 function changeVersion(v){
-  if(v==='analysis'){
-    curVersion='analysis';
-    showAnalysisBox();
-    window.scrollTo(0,0);
-    return;
-  }
+  if(v==='analysis'){ curVersion='analysis'; showAnalysisBox(); window.scrollTo(0,0); return; }
   curVersion=v; localStorage.setItem('bm_version',v);
   document.getElementById('analysisBox').style.display='none';
-  document.getElementById('bookmarkBox').style.display='block';
   document.getElementById('searchBox').style.display='block';
   document.getElementById('bookList').style.display='block';
   if(document.getElementById('bibleView').innerHTML && curChap) openChapter(curBook,curChap);
@@ -259,14 +276,81 @@ let fontSize = parseInt(localStorage.getItem('bm_font')||'19');
 function changeFont(d){ fontSize = Math.max(15, Math.min(30, fontSize+d)); localStorage.setItem('bm_font', fontSize); document.querySelectorAll('.v,.para').forEach(e=> e.style.fontSize = fontSize+'px'); }
 function applyFont(){ document.querySelectorAll('.v,.para').forEach(e=> e.style.fontSize = fontSize+'px'); }
 function getBookmarks(){ try{ return JSON.parse(localStorage.getItem('bm_bookmarks')||'[]'); }catch(e){ return []; } }
-function saveBookmark(i,c){ let list = getBookmarks(); let item = {i:i, c:c, name: books[i].name + " - " + c + " అధ్యాయం"}; list = list.filter(x=> !(x.i===i && x.c===c)); list.unshift(item); list = list.slice(0,10); localStorage.setItem('bm_bookmarks', JSON.stringify(list)); localStorage.setItem('bm_last', JSON.stringify(item)); alert("🔖 బుక్ మార్క్ అయింది!\n"+item.name); showBookmarks(); }
-function removeBookmark(idx){ let list = getBookmarks(); list.splice(idx,1); localStorage.setItem('bm_bookmarks', JSON.stringify(list)); showBookmarks(); showHomeBookmark(); }
-function showBookmarks(){ let list = getBookmarks(); let box = document.getElementById('bookmarkBox'); if(!box) return; if(!list.length){ box.innerHTML=""; return; } let html = `<div class="bm"><b>🔖 నా బుక్ మార్క్ లు</b><br>`; list.forEach((bm, idx)=>{ html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee"><span style="cursor:pointer" onclick="showPage('bible',document.getElementById('btn-bible'));openChapter(${bm.i},${bm.c})">📖 ${bm.name}</span><span style="cursor:pointer" onclick="removeBookmark(${idx})">❌</span></div>`; }); html += `</div>`; box.innerHTML = html; }
+function saveBookmark(i,c){ let list = getBookmarks(); let item = {i:i, c:c, name: books[i].name + " - " + c + " అధ్యాయం"}; list = list.filter(x=> !(x.i===i && x.c===c)); list.unshift(item); list = list.slice(0,10); localStorage.setItem('bm_bookmarks', JSON.stringify(list)); localStorage.setItem('bm_last', JSON.stringify(item)); alert("🔖 బుక్ మార్క్ అయింది!\n"+item.name); showAppsSaved(); }
+function removeBookmark(idx){ let list = getBookmarks(); list.splice(idx,1); localStorage.setItem('bm_bookmarks', JSON.stringify(list)); showAppsSaved(); showHomeBookmark(); }
 function showHomeBookmark(){ let last = null; try{ last = JSON.parse(localStorage.getItem('bm_last')||'null'); }catch(e){} let el = document.getElementById('homeBookmark'); if(!el) return; if(!last){ el.innerHTML=""; return; } el.innerHTML = `<div class="homeBookmarkBox" onclick="showPage('bible',document.getElementById('btn-bible'));openChapter(${last.i},${last.c})"><b>🔖 చివరిగా చదివినది</b><p>${last.name}<br><small style="font-weight:normal">నొక్కితే అక్కడే తెరుచుకుంటుంది</small></p></div>`; }
+function getSavedVerses(){ try{ return JSON.parse(localStorage.getItem('bm_verses')||'[]'); }catch(e){ return []; } }
+function isVerseSaved(ref){ return getSavedVerses().some(x=> x.ref===ref); }
+function showAppsSaved(){
+  let bm = getBookmarks();
+  let bmBox = document.getElementById('appsBookmarkBox');
+  if(bmBox){
+    if(!bm.length) bmBox.innerHTML = `<div class="card">🔖 ఇంకా బుక్ మార్క్ లు లేవు.<br><small>ఏదైనా అధ్యాయంలో 🔖 బుక్ మార్క్ నొక్కండి.</small></div>`;
+    else {
+      let html = `<div class="bm"><b>🔖 నా బుక్ మార్క్ లు</b><br>`;
+      bm.forEach((b,idx)=>{ html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee"><span style="cursor:pointer" onclick="showPage('bible',document.getElementById('btn-bible'));openChapter(${b.i},${b.c})">📖 ${b.name}</span><span style="cursor:pointer" onclick="removeBookmark(${idx})">❌</span></div>`; });
+      html += `</div>`; bmBox.innerHTML = html;
+    }
+  }
+  let list = getSavedVerses();
+  let box = document.getElementById('appsSavedVersesBox');
+  if(box){
+    if(!list.length) box.innerHTML = `<div class="card">❤️ ఇంకా ప్రియ వచనాలు లేవు.<br><small>ఏదైనా వచనం నొక్కి ❤️ సేవ్ చేయండి.</small></div>`;
+    else {
+      let html = `<div class="bm"><b>❤️ నా ప్రియ వచనాలు</b><br>`;
+      list.forEach((v,idx)=>{ html += `<div style="padding:8px 0;border-bottom:1px solid #eee"><div style="cursor:pointer" onclick="showPage('bible',document.getElementById('btn-bible'));openChapter(${v.i},${v.c})"><b>${v.ref}</b><br>${v.text}</div><div style="text-align:right"><span style="cursor:pointer" onclick="shareSavedVerse(${idx})">📤 షేర్</span> &nbsp; <span style="cursor:pointer" onclick="removeSavedVerse(${idx})">❌</span></div></div>`; });
+      html += `</div>`; box.innerHTML = html;
+    }
+  }
+}
+function removeSavedVerse(idx){ let list = getSavedVerses(); list.splice(idx,1); localStorage.setItem('bm_verses', JSON.stringify(list)); showAppsSaved(); }
+function openVerse(idx){
+  let te = curVersesTe[idx]||"", en = curVersesEn[idx]||"";
+  let mainText = curVersion==='en' ? en : te;
+  curVerseText = mainText;
+  curVerseRef = books[curBook].name + " - " + curChap + " : " + (idx+1);
+  document.getElementById('verseModalTitle').innerText = "📖 " + curVerseRef;
+  document.getElementById('verseModalText').innerText = mainText + (curVersion==='both' && en ? "\n\n" + en : "");
+  document.getElementById('verseModal').style.display='flex';
+}
+function closeVerseModal(){ document.getElementById('verseModal').style.display='none'; }
+function saveCurrentVerse(){
+  let list = getSavedVerses();
+  let item = {i:curBook, c:curChap, ref:curVerseRef, text:curVerseText};
+  if(list.some(x=> x.ref===item.ref)){ alert("ఇది ఇప్పటికే సేవ్ అయింది!"); return; }
+  list.unshift(item); list = list.slice(0,50);
+  localStorage.setItem('bm_verses', JSON.stringify(list));
+  alert("❤️ వచనం సేవ్ అయింది!\n"+curVerseRef);
+  closeVerseModal(); showAppsSaved();
+  if(document.getElementById('bibleView').innerHTML) openChapter(curBook,curChap);
+}
+async function shareCurrentVerse(){
+  let shareText = curVerseRef + "\n" + curVerseText + "\n\n- BM Bible - Mahima Sannidhi";
+  try{ if(navigator.share){ await navigator.share({title:"BM Bible", text:shareText}); } else { await navigator.clipboard.writeText(shareText); alert("📋 కాపీ అయింది! WhatsApp లో పేస్ట్ చేయండి!"); } }catch(e){ try{ await navigator.clipboard.writeText(shareText); alert("📋 కాపీ అయింది!"); }catch(e2){ alert(shareText); } }
+}
+async function copyCurrentVerse(){
+  let t = curVerseRef + "\n" + curVerseText;
+  try{ await navigator.clipboard.writeText(t); alert("📋 కాపీ అయింది!"); }catch(e){ alert(t); }
+}
+async function shareSavedVerse(idx){
+  let v = getSavedVerses()[idx]; if(!v) return;
+  let shareText = v.ref + "\n" + v.text + "\n\n- BM Bible - Mahima Sannidhi";
+  try{ if(navigator.share){ await navigator.share({title:"BM Bible", text:shareText}); } else { await navigator.clipboard.writeText(shareText); alert("📋 కాపీ అయింది!"); } }catch(e){ alert(shareText); }
+}
+document.addEventListener('touchstart', function(e){ touchStartX = e.changedTouches[0].clientX; touchStartY = e.changedTouches[0].clientY; }, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(document.getElementById('page-bible').style.display!=='block') return;
+  if(!document.getElementById('bibleView').innerHTML) return;
+  if(document.getElementById('verseModal').style.display==='flex') return;
+  let dx = e.changedTouches[0].clientX - touchStartX;
+  let dy = e.changedTouches[0].clientY - touchStartY;
+  if(Math.abs(dx) < 80 || Math.abs(dy) > 60) return;
+  if(dx < 0){ let nxt = getNext(curBook,curChap); if(nxt) openChapter(nxt[0],nxt[1]); }
+  else { let prv = getPrev(curBook,curChap); if(prv) openChapter(prv[0],prv[1]); }
+}, {passive:true});
 function renderBooks(filter=""){
   document.getElementById('analysisBox').style.display='none';
-  document.getElementById('bookmarkBox').style.display='block';
-  let html=""; books.forEach((b,i)=>{ if(filter && !b.name.includes(filter)) return; html+=`<div class="book" onclick="openBook(${i})">${b.name}<span>${b.ch} అధ్యాయాలు ›</span></div>`; }); document.getElementById('bookList').innerHTML=html; document.getElementById('bookList').style.display='block'; document.getElementById('searchBox').style.display='block'; document.getElementById('bibleView').innerHTML=""; window.scrollTo(0,0); showBookmarks();
+  let html=""; books.forEach((b,i)=>{ if(filter && !b.name.includes(filter)) return; html+=`<div class="book" onclick="openBook(${i})">${b.name}<span>${b.ch} అధ్యాయాలు ›</span></div>`; }); document.getElementById('bookList').innerHTML=html; document.getElementById('bookList').style.display='block'; document.getElementById('searchBox').style.display='block'; document.getElementById('bibleView').innerHTML=""; window.scrollTo(0,0);
 }
 function searchBook(v){renderBooks(v)}
 function openBook(i){ let b=books[i]; document.getElementById('bookList').style.display='none'; document.getElementById('searchBox').style.display='none'; let chHtml=""; for(let c=1;c<=b.ch;c++){chHtml+=`<button onclick="openChapter(${i},${c})">${c}</button>`} document.getElementById('bibleView').innerHTML=`<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:22px">${b.name} - ${b.eng}</b><br><br>అధ్యాయం ఎంచుకోండి:<div class="chap">${chHtml}</div></div>`; window.scrollTo(0,0); }
@@ -278,13 +362,13 @@ function clean(t){ return String(t||"").replace(/<[^>]*>/g,"").trim(); }
 function getOldVerses(data, bookIdx, chapNum){ try{ let booksArr = data.Book || data.Books || data.books || (Array.isArray(data) ? data : null); if(!booksArr) return []; let bk = booksArr[bookIdx]; if(!bk) return []; let chaps = bk.Chapter || bk.Chapters || bk.chapters || bk.chap || []; let ch = chaps[chapNum-1]; if(!ch) return []; let verses = ch.Verse || ch.Verses || ch.verses || ch.verse || []; if(!Array.isArray(verses)) return []; let out = []; verses.forEach((v)=>{ if(typeof v === "string") out.push(clean(v)); else if(v && v.Verse) out.push(clean(v.Verse)); else if(v && v.text) out.push(clean(v.text)); else if(v && v.verse) out.push(clean(v.verse)); }); return out; }catch(e){ return []; } }
 async function fetchTelugu(i,c){ try{ if(!oldTelugu){ let r = await fetch("https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json"); if(!r.ok) throw new Error("old fail"); oldTelugu = await r.json(); } return getOldVerses(oldTelugu,i,c); }catch(e){ return []; } }
 async function fetchEnglish(i,c){ try{ if(!kjvData){ let r = await fetch("https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/en_kjv.json"); if(!r.ok) throw new Error("kjv fail"); kjvData = await r.json(); } let bookObj = kjvData.find(x=> (x.abbrev||"").toLowerCase()===ABBREV[i]) || kjvData[i]; if(!bookObj) return []; let chs = bookObj.chapters || []; let vlist = chs[c-1] || []; return vlist.map(v=>clean(v)); }catch(e){ return []; } }
-async function openChapter(i,c){ curBook=i; curChap=c; let b = books[i]; document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`; window.scrollTo(0,0); let teVerses = [], enVerses = []; if(curVersion==='te' || curVersion==='both') teVerses = await fetchTelugu(i,c); if(curVersion==='en' || curVersion==='both') enVerses = await fetchEnglish(i,c); let verses = curVersion==='en' ? enVerses : teVerses; let label = curVersion==='en' ? "✅ English - KJV" : curVersion==='both' ? "✅ తెలుగు + English" : "✅ తెలుగు"; if(!verses.length && curVersion!=='both'){ document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return; } if(curVersion==='both' && !teVerses.length && !enVerses.length){ document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return; } let prev = getPrev(i,c); let next = getNext(i,c); let maxLen = Math.max(teVerses.length, enVerses.length); let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:22px">${b.name} - ${b.eng} - ${c} అధ్యాయం</b><br><small style="color:green">${label}</small><br><div class="tool"><button onclick="changeFont(-2)">A- చిన్నవి</button><button onclick="changeFont(2)">A+ పెద్దవి</button><button onclick="saveBookmark(${i},${c})">🔖 బుక్ మార్క్</button><button onclick="playChapterAudio(${i},${c})">🔊 వినండి</button></div><div class="nav"><button ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు అధ్యాయం</button><button ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత అధ్యాయం ⏭️</button></div><br>`; if(curView==='para'){ html += `<div class="para">`; for(let idx=0; idx<maxLen; idx++){ let te = teVerses[idx]||"", en = enVerses[idx]||""; if(curVersion==='te') html += `<b>${idx+1}</b> ${te} `; else if(curVersion==='en') html += `<b>${idx+1}</b> ${en} `; else html += `<b>${idx+1}</b> ${te}<br><span style="color:#555;font-size:16px">${en}</span><br><br>`; } html += `</div>`; } else { for(let idx=0; idx<maxLen; idx++){ let te = teVerses[idx]||"", en = enVerses[idx]||""; if(curVersion==='te') html += `<div class="v"><b>${idx+1}</b> ${te}</div>`; else if(curVersion==='en') html += `<div class="v"><b>${idx+1}</b> ${en}</div>`; else html += `<div class="v"><b>${idx+1}</b> ${te}<span class="en">${en}</span></div>`; } } html += `<div class="nav"><button ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు</button><button ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత ⏭️</button></div><br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`; document.getElementById('bibleView').innerHTML = html; applyFont(); localStorage.setItem('bm_last', JSON.stringify({i:i,c:c,name: books[i].name+" - "+c+" అధ్యాయం"})); window.scrollTo(0,0); }
+async function openChapter(i,c){ curBook=i; curChap=c; let b = books[i]; document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`; window.scrollTo(0,0); let teVerses = [], enVerses = []; if(curVersion==='te' || curVersion==='both') teVerses = await fetchTelugu(i,c); if(curVersion==='en' || curVersion==='both') enVerses = await fetchEnglish(i,c); curVersesTe = teVerses; curVersesEn = enVerses; let verses = curVersion==='en' ? enVerses : teVerses; let label = curVersion==='en' ? "✅ English - KJV" : curVersion==='both' ? "✅ తెలుగు + English" : "✅ తెలుగు"; if(!verses.length && curVersion!=='both'){ document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return; } if(curVersion==='both' && !teVerses.length && !enVerses.length){ document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return; } let prev = getPrev(i,c); let next = getNext(i,c); let maxLen = Math.max(teVerses.length, enVerses.length); let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:22px">${b.name} - ${b.eng} - ${c} అధ్యాయం</b><br><small style="color:green">${label}</small><br><div class="swipeHint">👉👈 Swipe చేయండి - అధ్యాయం మారుతుంది | వచనం నొక్కండి - సేవ్ / షేర్</div><div class="tool"><button onclick="changeFont(-2)">A- చిన్నవి</button><button onclick="changeFont(2)">A+ పెద్దవి</button><button onclick="saveBookmark(${i},${c})">🔖 బుక్ మార్క్</button><button onclick="playChapterAudio(${i},${c})">🔊 వినండి</button></div><div class="nav"><button ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు అధ్యాయం</button><button ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత అధ్యాయం ⏭️</button></div><br>`; if(curView==='para'){ html += `<div class="para">`; for(let idx=0; idx<maxLen; idx++){ let te = teVerses[idx]||"", en = enVerses[idx]||""; let ref = books[i].name + " - " + c + " : " + (idx+1); let mark = isVerseSaved(ref) ? ` <span class="mark">❤️</span>` : ``; if(curVersion==='te') html += `<span onclick="openVerse(${idx})"><b>${idx+1}</b> ${te}${mark} </span>`; else if(curVersion==='en') html += `<span onclick="openVerse(${idx})"><b>${idx+1}</b> ${en}${mark} </span>`; else html += `<span onclick="openVerse(${idx})"><b>${idx+1}</b> ${te}${mark}<br><span style="color:#555;font-size:16px">${en}</span></span><br><br>`; } html += `</div>`; } else { for(let idx=0; idx<maxLen; idx++){ let te = teVerses[idx]||"", en = enVerses[idx]||""; let ref = books[i].name + " - " + c + " : " + (idx+1); let mark = isVerseSaved(ref) ? ` <span class="mark">❤️</span>` : ``; if(curVersion==='te') html += `<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${te}${mark}</div>`; else if(curVersion==='en') html += `<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${en}${mark}</div>`; else html += `<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${te}${mark}<span class="en">${en}</span></div>`; } } html += `<div class="nav"><button ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు</button><button ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత ⏭️</button></div><br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`; document.getElementById('bibleView').innerHTML = html; applyFont(); localStorage.setItem('bm_last', JSON.stringify({i:i,c:c,name: books[i].name+" - "+c+" అధ్యాయం"})); window.scrollTo(0,0); }
 function initAudio(){ let sel = document.getElementById('audioBook'); sel.innerHTML = ""; books.forEach((b,i)=>{ sel.innerHTML += `<option value="${i}">${b.name}</option>`; }); sel.onchange = updateAudioChaps; updateAudioChaps(); }
 function updateAudioChaps(){ let bi = parseInt(document.getElementById('audioBook').value||'0'); let cs = document.getElementById('audioChap'); cs.innerHTML = ""; for(let c=1;c<=books[bi].ch;c++){ cs.innerHTML += `<option value="${c}">${c} అధ్యాయం</option>`; } }
 function stopAudio(){ try{ speechSynthesis.cancel(); }catch(e){} document.getElementById('audioStatus').innerText = "⏹️ ఆపేశాను"; }
 async function playAudio(){ let bi = parseInt(document.getElementById('audioBook').value||'0'); let ch = parseInt(document.getElementById('audioChap').value||'1'); playChapterAudio(bi, ch); }
 async function playChapterAudio(i,c){ let isAudioPage = document.getElementById('page-audio').style.display==='block'; if(!isAudioPage){ showPage('audio', document.getElementById('btn-audio')); document.getElementById('audioBook').value = i; updateAudioChaps(); document.getElementById('audioChap').value = c; } document.getElementById('audioStatus').innerText = "⏳ వచనాలు తెస్తున్నాను..."; let te = await fetchTelugu(i,c); if(!te.length){ document.getElementById('audioStatus').innerText = "⚠️ వచనాలు రాలేదు!"; return; } document.getElementById('audioText').innerHTML = `<b>${books[i].name} - ${c} అధ్యాయం</b><br>` + te.map((t,idx)=>`<div class="v"><b>${idx+1}</b> ${t}</div>`).join(""); document.getElementById('audioStatus').innerText = "🔊 చదువుతున్నాను... " + books[i].name + " - " + c; try{ speechSynthesis.cancel(); }catch(e){} let fullText = books[i].name + " " + c + " అధ్యాయం. " + te.map((t,idx)=> (idx+1) + ". " + t).join(" "); let ut = new SpeechSynthesisUtterance(fullText); ut.lang = 'te-IN'; ut.rate = 0.9; let voices = speechSynthesis.getVoices(); let teVoice = voices.find(v=> (v.lang||"").toLowerCase().includes("te")); if(teVoice) ut.voice = teVoice; ut.onend = ()=>{ document.getElementById('audioStatus').innerText = "✅ అయిపోయింది!"; }; speechSynthesis.speak(ut); }
-initAudio(); renderBooks(); showHomeBookmark();
+initAudio(); renderBooks(); showHomeBookmark(); showAppsSaved();
 </script>
 </body>
-</html>
+                                                              </html>
