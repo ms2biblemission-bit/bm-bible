@@ -54,7 +54,7 @@ input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-
 <button class="home" onclick="showPage('bible',document.getElementById('btn-bible'))"><span>📖</span>బైబిల్ చదవండి</button>
 </div>
 <div id="page-bible" class="page">
-<h2>📖 పరిశుద్ధ బైబిల్ - తెలుగు</h2>
+<h2>📖 పరిశుద్ధ బైబిల్ - పాత తెలుగు</h2>
 <div id="searchBox"><input id="searchInput" placeholder="🔍 పుస్తకం వెతకండి... ఉదా: యోహాను" oninput="searchBook(this.value)"></div>
 <div id="bookList"></div>
 <div id="bibleView"></div>
@@ -142,44 +142,84 @@ document.getElementById('bibleView').innerHTML=`<div class="card"><button class=
 window.scrollTo(0,0);
 }
 
-// ===== నేను సరిచేసిన కొత్త భాగం - మీ స్క్రీన్ షాట్ చూసి =====
-// ఈ ఫైల్ లో: [{"abbrev":"gn","name":"ఆదికాండం","chapters":[[...],[...]]}]
-// అంటే - chapters[0] = 1వ అధ్యాయం - అందులో వచనాలు - స్ట్రింగ్ లు గా ఉంటాయి
+// ===== పాత తెలుగు - TeOV - BSI Old Version =====
+// ఫైల్: godlytalias/Bible-Database - Telugu/bible.json
+// రూపం: Book[0].Chapter[0].Verse[0].Verse = "ఆదియందు..."
 let ABBREV = ["gn","ex","lv","nm","dt","js","jg","rt","1sa","2sa","1ki","2ki","1ch","2ch","ezr","neh","est","job","psa","pro","ecc","sng","isa","jer","lam","ezk","dan","hos","jol","amo","oba","jon","mic","nam","hab","zep","hag","zec","mal","mat","mrk","luk","jhn","act","rom","1co","2co","gal","eph","php","col","1th","2th","1ti","2ti","tit","phm","heb","jas","1pe","2pe","1jn","2jn","3jn","jud","rev"];
-let teluguData = null;
-async function loadTelugu(){
-if(teluguData) return teluguData;
-let r = await fetch("https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/te_irvtel.json");
-if(!r.ok) throw new Error("load fail "+r.status);
-teluguData = await r.json();
-return teluguData;
+let oldTelugu = null;
+let newTelugu = null;
+
+function clean(t){ return String(t||"").replace(/<[^>]*>/g,"").trim(); }
+
+// పాత తెలుగు ఫైల్ నుండి వచనాలు తీయడం - అన్ని రూపాలకు పనిచేస్తుంది
+function getOldVerses(data, bookIdx, chapNum){
+  try{
+    let booksArr = data.Book || data.Books || data.books || (Array.isArray(data) ? data : null);
+    if(!booksArr) return [];
+    let bk = booksArr[bookIdx];
+    if(!bk) return [];
+    let chaps = bk.Chapter || bk.Chapters || bk.chapters || bk.chap || [];
+    let ch = chaps[chapNum-1];
+    if(!ch) return [];
+    let verses = ch.Verse || ch.Verses || ch.verses || ch.verse || [];
+    if(!Array.isArray(verses)) return [];
+    let out = [];
+    verses.forEach((v, idx)=>{
+      if(typeof v === "string") out.push(clean(v));
+      else if(v && v.Verse) out.push(clean(v.Verse));
+      else if(v && v.text) out.push(clean(v.text));
+      else if(v && v.verse) out.push(clean(v.verse));
+    });
+    return out;
+  }catch(e){ return []; }
 }
+
 async function openChapter(i,c){
-let b = books[i];
-document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ తెలుగు వచనాలు వస్తున్నాయి... 10 సెకన్లు ఆగండి - మొదటిసారి ఫైల్ పెద్దది కాబట్టి టైం పడుతుంది</div>`;
-window.scrollTo(0,0);
-try{
-let data = await loadTelugu();
-let bookObj = null;
-// 1. abbrev తో వెతుకు - "gn" లాగా
-bookObj = data.find(x=> (x.abbrev||"").toLowerCase()===ABBREV[i]);
-// 2. దొరకకపోతే - వరుస ప్రకారం తీసుకో
-if(!bookObj) bookObj = data[i];
-if(!bookObj) throw new Error("book not found");
-let chapters = bookObj.chapters || bookObj.chapter || [];
-let verses = chapters[c-1];
-if(!verses) throw new Error("chapter not found");
-let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b style="font-size:22px">${b.name} - ${c} అధ్యాయం</b><br><small style="color:green">✅ తెలుగులో - IRV 2019</small><br><br>`;
-verses.forEach((txt, idx)=>{
-let cleanTxt = String(txt).replace(/<[^>]*>/g,"");
-html += `<div class="v"><b>${idx+1}</b> ${cleanTxt}</div>`;
-});
-html += `<br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
-document.getElementById('bibleView').innerHTML = html;
-}catch(e){
-document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ మొదటిసారి ఫైల్ పెద్దది అండీ - నెట్ స్లో గా ఉంటే టైం పడుతుంది.<br><small>${e.message}</small><br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
-}
-window.scrollTo(0,0);
+  let b = books[i];
+  document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ పాత తెలుగు వచనాలు వస్తున్నాయి... 10 సెకన్లు ఆగండి</div>`;
+  window.scrollTo(0,0);
+
+  let verses = [];
+  let label = "";
+
+  // మార్గం 1: పాత తెలుగు - TeOV - ముందు ఇదే ప్రయత్నం
+  try{
+    if(!oldTelugu){
+      let r = await fetch("https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json");
+      if(!r.ok) throw new Error("old telugu load fail "+r.status);
+      oldTelugu = await r.json();
+    }
+    verses = getOldVerses(oldTelugu, i, c);
+    if(verses.length) label = "✅ పాత తెలుగు - BSI Old Version";
+  }catch(e){}
+
+  // మార్గం 2: పాత తెలుగు దొరకకపోతే - కొత్త తెలుగు IRV - ఖాళీ చూపించకుండా
+  if(!verses.length){
+    try{
+      if(!newTelugu){
+        let r2 = await fetch("https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/te_irvtel.json");
+        if(!r2.ok) throw new Error("irv fail");
+        newTelugu = await r2.json();
+      }
+      let bookObj = newTelugu.find(x=> (x.abbrev||"").toLowerCase()===ABBREV[i]) || newTelugu[i];
+      if(bookObj){
+        let chs = bookObj.chapters || [];
+        let vlist = chs[c-1] || [];
+        vlist.forEach(v=> verses.push(clean(v)));
+        if(verses.length) label = "⚠️ పాత తెలుగు దొరకలేదు - కొత్త తెలుగులో చూపిస్తున్నాను";
+      }
+    }catch(e2){}
+  }
+
+  if(verses.length){
+    let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b style="font-size:22px">${b.name} - ${c} అధ్యాయం</b><br><small style="color:green">${label}</small><br><br>`;
+    verses.forEach((txt, idx)=>{ html += `<div class="v"><b>${idx+1}</b> ${txt}</div>`; });
+    html += `<br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
+    document.getElementById('bibleView').innerHTML = html;
+  } else {
+    document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ పాత తెలుగు ఫైల్ లోడ్ అవ్వలేదు అండీ! నెట్ ఆన్ చేసి మళ్ళీ నొక్కండి.<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`;
+  }
+  window.scrollTo(0,0);
 }
 renderBooks();
 </script>
