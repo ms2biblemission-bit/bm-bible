@@ -13,7 +13,6 @@ body{margin:0;font-family:sans-serif;background:#0A1A5C}
 .top button{flex:1;background:none;border:0;color:#fff;font-size:16px;font-weight:bold;padding:12px 1px 10px;cursor:pointer}
 .top button.active{color:#FFD54F;border-bottom:4px solid #FFD54F}
 .top span{font-size:26px;display:block}
-/* జీసస్ ఫోటో - సర్కిల్ లో - కిందకి జరిపింది */
 .jesus-circle{width:280px;height:280px;border-radius:50%;overflow:hidden;margin:35px auto 8px;border:4px solid #FFD54F}
 .jesus-circle img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
 .title{text-align:center;padding:10px 10px 0}
@@ -35,6 +34,8 @@ body{margin:0;font-family:sans-serif;background:#0A1A5C}
 audio{width:100%;margin-top:8px}
 .back{background:#22B573;color:#fff;border:0;padding:12px 22px;border-radius:25px;font-size:17px;font-weight:bold;display:block;margin:15px auto}
 input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-bottom:12px}
+.v{padding:10px 0;border-bottom:1px solid #eee;font-size:19px;line-height:1.7}
+.v b{color:#7A0C1D;margin-right:6px}
 </style>
 </head>
 <body>
@@ -55,7 +56,7 @@ input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-
 </div>
 
 <div id="page-bible" class="page">
-<h2>📖 పరిశుద్ధ బైబిల్</h2>
+<h2>📖 పరిశుద్ధ బైబిల్ - తెలుగు</h2>
 <input placeholder="🔍 పుస్తకం వెతకండి... ఉదా: యోహాను" oninput="searchBook(this.value)">
 <div id="bookList"></div>
 <div id="bibleView"></div>
@@ -65,7 +66,6 @@ input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-
 <div id="page-audio" class="page">
 <h2>🎧 ఆడియో బైబిల్</h2>
 <div class="card"><b>యోహాను 3:16</b><br>దేవుడు లోకమును ఎంతో ప్రేమించెను.<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
-<div class="card"><b>కీర్తన 23</b><br>యెహోవా నా కాపరి, నాకు లేమి కలుగదు.<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio></div>
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
 
@@ -89,16 +89,41 @@ window.scrollTo(0,0);
 function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
 u();setInterval(u,1000);
 
-// --- బైబిల్ డేటా ---
 let books=[
-{name:"ఆదికాండము",ch:50,verses:["1. ఆదియందు దేవుడు భూమ్యాకాశములను సృజించెను.","2. భూమి నిరాకారముగాను శూన్యముగాను ఉండెను.","3. దేవుడు వెలుగు కలుగును గాక అనెను, వెలుగు కలిగెను."]},
-{name:"కీర్తనలు",ch:150,verses:["1. యెహోవా నా కాపరి, నాకు లేమి కలుగదు.","2. పచ్చికగల చోట్ల ఆయన నన్ను పరుండజేయుచున్నాడు.","3. నా ప్రాణమునకు ఆయన సేద దీర్చుచున్నాడు."]},
-{name:"మత్తయి",ch:28,verses:["1. అబ్రాహాము కుమారుడగు దావీదు కుమారుడైన యేసుక్రీస్తు వంశావళి.","16. యాకోబు మరియ భర్తయైన యోసేపును కనెను."]},
-{name:"మార్కు",ch:16,verses:["1. దేవుని కుమారుడైన యేసుక్రీస్తు సువార్త ప్రారంభము.","15. మీరు సర్వలోకమునకు వెళ్లి సర్వసృష్టికి సువార్త ప్రకటించుడి."]},
-{name:"లూకా",ch:24,verses:["1. మహా ఘనుడవగు థెయొఫిలా, మా మధ్య నిశ్చయముగా జరిగిన కార్యములను గూర్చి.","2. ఆదినుండి కన్నులార చూచినవారు మాకు అప్పగించిన ప్రకారము."]},
-{name:"యోహాను",ch:21,verses:["1. ఆదియందు వాక్యముండెను, వాక్యము దేవునియొద్ద ఉండెను, వాక్యము దేవుడైయుండెను.","2:5. ఆయన మీతో చెప్పునది చేయుడి.","3:16. దేవుడు లోకమును ఎంతో ప్రేమించెను. కాగా ఆయన తన అద్వితీయకుమారుని నమ్మువాడు నశింపక నిత్యజీవము పొందునట్లు ఆయనను అనుగ్రహించెను."]},
-{name:"అపొస్తలుల కార్యములు",ch:28,verses:["1. ఓ థెయొఫిలా, యేసు చేయనారంభించిన వాటినన్నిటిని గూర్చియు.","8. పరిశుద్ధాత్మ మీ మీదికి వచ్చినప్పుడు మీరు శక్తినొందెదరు."]},
-{name:"ప్రకటన",ch:22,verses:["1. జీవజలముల నదిని ఆయన నాకు చూపెను.","20. ఇదిగో నేను త్వరగా వచ్చుచున్నాను. ఆమేన్, ప్రభువైన యేసూ రమ్ము."]}
+{code:"GEN",name:"ఆదికాండము",ch:50},{code:"EXO",name:"నిర్గమకాండము",ch:40},
+{code:"LEV",name:"లేవీయకాండము",ch:27},{code:"NUM",name:"సంఖ్యాకాండము",ch:36},
+{code:"DEU",name:"ద్వితీయోపదేశకాండము",ch:34},{code:"JOS",name:"యెహోషువ",ch:24},
+{code:"JDG",name:"న్యాయాధిపతులు",ch:21},{code:"RUT",name:"రూతు",ch:4},
+{code:"1SA",name:"1 సమూయేలు",ch:31},{code:"2SA",name:"2 సమూయేలు",ch:24},
+{code:"1KI",name:"1 రాజులు",ch:22},{code:"2KI",name:"2 రాజులు",ch:25},
+{code:"1CH",name:"1 దినవృత్తాంతములు",ch:29},{code:"2CH",name:"2 దినవృత్తాంతములు",ch:36},
+{code:"EZR",name:"ఎజ్రా",ch:10},{code:"NEH",name:"నెహెమ్యా",ch:13},
+{code:"EST",name:"ఎస్తేరు",ch:10},{code:"JOB",name:"యోబు",ch:42},
+{code:"PSA",name:"కీర్తనలు",ch:150},{code:"PRO",name:"సామెతలు",ch:31},
+{code:"ECC",name:"ప్రసంగి",ch:12},{code:"SNG",name:"పరమగీతము",ch:8},
+{code:"ISA",name:"యెషయా",ch:66},{code:"JER",name:"యిర్మీయా",ch:52},
+{code:"LAM",name:"విలాపవాక్యములు",ch:5},{code:"EZK",name:"యెహెజ్కేలు",ch:48},
+{code:"DAN",name:"దానియేలు",ch:12},{code:"HOS",name:"హోషేయ",ch:14},
+{code:"JOL",name:"యోవేలు",ch:3},{code:"AMO",name:"ఆమోసు",ch:9},
+{code:"OBA",name:"ఓబద్యా",ch:1},{code:"JON",name:"యోనా",ch:4},
+{code:"MIC",name:"మీకా",ch:7},{code:"NAM",name:"నహూము",ch:3},
+{code:"HAB",name:"హబక్కూకు",ch:3},{code:"ZEP",name:"జెఫన్యా",ch:3},
+{code:"HAG",name:"హగ్గయి",ch:2},{code:"ZEC",name:"జెకర్యా",ch:14},
+{code:"MAL",name:"మలాకీ",ch:4},
+{code:"MAT",name:"మత్తయి",ch:28},{code:"MRK",name:"మార్కు",ch:16},
+{code:"LUK",name:"లూకా",ch:24},{code:"JHN",name:"యోహాను",ch:21},
+{code:"ACT",name:"అపొస్తలుల కార్యములు",ch:28},{code:"ROM",name:"రోమా",ch:16},
+{code:"1CO",name:"1 కొరింథీ",ch:16},{code:"2CO",name:"2 కొరింథీ",ch:13},
+{code:"GAL",name:"గలతీ",ch:6},{code:"EPH",name:"ఎఫెసీ",ch:6},
+{code:"PHP",name:"ఫిలిప్పీ",ch:4},{code:"COL",name:"కొలొస్సీ",ch:4},
+{code:"1TH",name:"1 థెస్సలొనీక",ch:5},{code:"2TH",name:"2 థెస్సలొనీక",ch:3},
+{code:"1TI",name:"1 తిమోతి",ch:6},{code:"2TI",name:"2 తిమోతి",ch:4},
+{code:"TIT",name:"తీతు",ch:3},{code:"PHM",name:"ఫిలేమోను",ch:1},
+{code:"HEB",name:"హెబ్రీ",ch:13},{code:"JAS",name:"యాకోబు",ch:5},
+{code:"1PE",name:"1 పేతురు",ch:5},{code:"2PE",name:"2 పేతురు",ch:3},
+{code:"1JN",name:"1 యోహాను",ch:5},{code:"2JN",name:"2 యోహాను",ch:1},
+{code:"3JN",name:"3 యోహాను",ch:1},{code:"JUD",name:"యూదా",ch:1},
+{code:"REV",name:"ప్రకటన",ch:22}
 ];
 function renderBooks(filter=""){
 let html="";
@@ -117,9 +142,41 @@ for(let c=1;c<=b.ch;c++){chHtml+=`<button onclick="openChapter(${i},${c})">${c}<
 document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name}</b><br>అధ్యాయం ఎంచుకోండి:<div class="chap">${chHtml}</div></div>`;
 window.scrollTo(0,0);
 }
-function openChapter(i,c){
+async function openChapter(i,c){
 let b=books[i];
-document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><br>${b.verses.join('<br><br>')}<br><br><i>మిగతా వచనాలు త్వరలో...</i></div>`;
+document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`;
+try{
+let url=`https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/te_irvtel/${b.code}.json`;
+let res=await fetch(url);
+let data=await res.json();
+let chData=null;
+if(Array.isArray(data)){ chData=data.find(x=>x.chapter==c || x.chapter_number==c); }
+else if(data.chapters){ chData=data.chapters[c-1]; }
+else if(data[b.code]){ chData=data[b.code][c-1]; }
+let verses=[];
+if(chData){
+if(chData.verses) verses=chData.verses;
+else if(Array.isArray(chData)) verses=chData;
+}
+if(!verses.length && chData && typeof chData==='object'){
+Object.keys(chData).forEach(k=>{ if(!isNaN(k)) verses.push({verse:k, text:chData[k]}); });
+}
+let html=`<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><br>`;
+if(verses.length){
+verses.forEach(v=>{
+let num=v.verse||v.verse_number||v.number||"";
+let txt=v.text||v.verse_text||v.content||"";
+if(typeof v==='string'){ txt=v; num=verses.indexOf(v)+1; }
+html+=`<div class="v"><b>${num}</b>${txt}</div>`;
+});
+}else{
+html+=`ఈ అధ్యాయం లోడ్ కాలేదు. మళ్ళీ ప్రయత్నించండి.`;
+}
+html+=`</div>`;
+document.getElementById('bibleView').innerHTML=html;
+}catch(e){
+document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c}</b><br><br>ఇంటర్నెట్ లేదు అండీ! నెట్ ఆన్ చేసి మళ్ళీ నొక్కండి.</div>`;
+}
 window.scrollTo(0,0);
 }
 renderBooks();
