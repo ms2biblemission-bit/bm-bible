@@ -33,9 +33,16 @@ body{margin:0;font-family:sans-serif;background:#0A1A5C}
 .chap button{background:#FFD54F;border:0;width:52px;height:52px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
 audio{width:100%;margin-top:8px}
 .back{background:#22B573;color:#fff;border:0;padding:12px 22px;border-radius:25px;font-size:17px;font-weight:bold;display:block;margin:15px auto;cursor:pointer}
-input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-bottom:12px}
+input,select{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-bottom:12px}
 .v{padding:10px 0;border-bottom:1px solid #eee;font-size:19px;line-height:1.7}
 .v b{color:#7A0C1D;margin-right:6px}
+.nav{display:flex;gap:8px;margin:12px 0}
+.nav button{flex:1;background:#0A1A5C;color:#fff;border:0;padding:13px 6px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer}
+.nav button:disabled{opacity:0.35}
+.tool{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.tool button{background:#FFD54F;border:0;padding:10px 14px;border-radius:20px;font-size:15px;font-weight:bold;cursor:pointer}
+.bm{background:#FFF8E1;border:2px solid #FFD54F;border-radius:12px;padding:12px;margin-bottom:12px;font-size:17px}
+.bm b{color:#7A0C1D}
 </style>
 </head>
 <body>
@@ -46,25 +53,43 @@ input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-
 <button id="btn-audio" onclick="showPage('audio',this)"><span>🎧</span>ఆడియో</button>
 <button id="btn-prayer" onclick="showPage('prayer',this)"><span>🙏</span>ప్రార్థన</button>
 </div>
+
 <div id="page-home">
 <div class="jesus-circle"><img src="jesus.jpg"></div>
 <div class="title"><h1>BM Mahimasannidhi Bible</h1><p>బి.ఎమ్. మహిమ సన్నిధి బైబిల్</p></div>
 <div class="verse"><p>యోహాను 2 : 5<br>ఆయన మీతో చెప్పునది చేయుడి</p></div>
 <div class="date" id="dateLine"></div>
+<div id="homeBookmark"></div>
 <button class="home" onclick="showPage('bible',document.getElementById('btn-bible'))"><span>📖</span>బైబిల్ చదవండి</button>
 </div>
+
 <div id="page-bible" class="page">
 <h2>📖 పరిశుద్ధ బైబిల్ - పాత తెలుగు</h2>
+<div id="bookmarkBox"></div>
 <div id="searchBox"><input id="searchInput" placeholder="🔍 పుస్తకం వెతకండి... ఉదా: యోహాను" oninput="searchBook(this.value)"></div>
 <div id="bookList"></div>
 <div id="bibleView"></div>
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
+
 <div id="page-audio" class="page">
-<h2>🎧 ఆడియో బైబిల్</h2>
-<div class="card"><b>యోహాను 3:16</b><br>దేవుడు లోకమును ఎంతో ప్రేమించెను.<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
+<h2>🎧 ఆడియో బైబిల్ - వాక్యాలు వినండి</h2>
+<div class="card">
+<b>పుస్తకం ఎంచుకోండి:</b>
+<select id="audioBook"></select>
+<b>అధ్యాయం:</b>
+<select id="audioChap"></select>
+<div class="tool">
+<button onclick="playAudio()">▶️ వినండి</button>
+<button onclick="stopAudio()">⏹️ ఆపు</button>
+</div>
+<div id="audioStatus" style="font-size:16px;color:#7A0C1D;font-weight:bold"></div>
+<div id="audioText" style="font-size:18px;line-height:1.8;margin-top:10px"></div>
+<small>గమనిక: ఇది ఫోన్ లోని తెలుగు వాయిస్ తో వాక్యాలు చదువుతుంది - మ్యూజిక్ కాదు! మీ ఫోన్ లో తెలుగు వాయిస్ లేకపోతే - English వాయిస్ లో చదవచ్చు.</small>
+</div>
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
+
 <div id="page-prayer" class="page">
 <h2>🙏 ప్రార్థన</h2>
 <div class="card"><b>ఉదయ ప్రార్థన</b><br>ప్రభువా యేసయ్యా, ఈ రోజు మా కుటుంబాన్ని దీవించు. శాంతి, ఆరోగ్యం, సంతోషం ఇవ్వు. ఆమేన్.</div>
@@ -72,6 +97,7 @@ input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
 </div>
+
 <script>
 function showPage(id,btn){
 ['home','bible','audio','prayer'].forEach(x=>{
@@ -80,9 +106,12 @@ document.getElementById('page-'+x).style.display = (x===id ? 'block' : 'none');
 document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));
 if(btn) btn.classList.add('active');
 window.scrollTo(0,0);
+if(id==='bible') showBookmarks();
+if(id==='home') showHomeBookmark();
 }
 function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
 u();setInterval(u,1000);
+
 let books=[
 {eng:"Genesis",name:"ఆదికాండము",ch:50},{eng:"Exodus",name:"నిర్గమకాండము",ch:40},
 {eng:"Leviticus",name:"లేవీయకాండము",ch:27},{eng:"Numbers",name:"సంఖ్యాకాండము",ch:36},
@@ -119,6 +148,58 @@ let books=[
 {eng:"3 John",name:"3 యోహాను",ch:1},{eng:"Jude",name:"యూదా",ch:1},
 {eng:"Revelation",name:"ప్రకటన",ch:22}
 ];
+
+// --- ఫాంట్ సైజ్ - బైబిల్ లాగా ---
+let fontSize = parseInt(localStorage.getItem('bm_font')||'19');
+function changeFont(d){
+  fontSize = Math.max(15, Math.min(30, fontSize+d));
+  localStorage.setItem('bm_font', fontSize);
+  document.querySelectorAll('.v').forEach(e=> e.style.fontSize = fontSize+'px');
+}
+function applyFont(){
+  document.querySelectorAll('.v').forEach(e=> e.style.fontSize = fontSize+'px');
+}
+
+// --- బుక్ మార్క్ ---
+function getBookmarks(){ try{ return JSON.parse(localStorage.getItem('bm_bookmarks')||'[]'); }catch(e){ return []; } }
+function saveBookmark(i,c){
+  let list = getBookmarks();
+  let item = {i:i, c:c, name: books[i].name + " - " + c + " అధ్యాయం", time: new Date().toLocaleDateString('te-IN')};
+  list = list.filter(x=> !(x.i===i && x.c===c));
+  list.unshift(item);
+  list = list.slice(0,10);
+  localStorage.setItem('bm_bookmarks', JSON.stringify(list));
+  localStorage.setItem('bm_last', JSON.stringify(item));
+  alert("🔖 బుక్ మార్క్ అయింది!\n"+item.name);
+  showBookmarks();
+}
+function removeBookmark(idx){
+  let list = getBookmarks();
+  list.splice(idx,1);
+  localStorage.setItem('bm_bookmarks', JSON.stringify(list));
+  showBookmarks(); showHomeBookmark();
+}
+function showBookmarks(){
+  let list = getBookmarks();
+  let box = document.getElementById('bookmarkBox');
+  if(!box) return;
+  if(!list.length){ box.innerHTML=""; return; }
+  let html = `<div class="bm"><b>🔖 నా బుక్ మార్క్ లు</b><br>`;
+  list.forEach((bm, idx)=>{
+    html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee"><span style="cursor:pointer" onclick="showPage('bible',document.getElementById('btn-bible'));openChapter(${bm.i},${bm.c})">📖 ${bm.name}</span><span style="cursor:pointer" onclick="removeBookmark(${idx})">❌</span></div>`;
+  });
+  html += `</div>`;
+  box.innerHTML = html;
+}
+function showHomeBookmark(){
+  let last = null;
+  try{ last = JSON.parse(localStorage.getItem('bm_last')||'null'); }catch(e){}
+  let el = document.getElementById('homeBookmark');
+  if(!el) return;
+  if(!last){ el.innerHTML=""; return; }
+  el.innerHTML = `<div class="verse" style="cursor:pointer" onclick="showPage('bible',document.getElementById('btn-bible'));openChapter(${last.i},${last.c})">🔖 చివరిగా చదివినది<br>${last.name}<br><small>నొక్కితే అక్కడే తెరుచుకుంటుంది</small></div>`;
+}
+
 function renderBooks(filter=""){
 let html="";
 books.forEach((b,i)=>{
@@ -130,6 +211,7 @@ document.getElementById('bookList').style.display='block';
 document.getElementById('searchBox').style.display='block';
 document.getElementById('bibleView').innerHTML="";
 window.scrollTo(0,0);
+showBookmarks();
 }
 function searchBook(v){renderBooks(v)}
 function openBook(i){
@@ -142,16 +224,23 @@ document.getElementById('bibleView').innerHTML=`<div class="card"><button class=
 window.scrollTo(0,0);
 }
 
-// ===== పాత తెలుగు - TeOV - BSI Old Version =====
-// ఫైల్: godlytalias/Bible-Database - Telugu/bible.json
-// రూపం: Book[0].Chapter[0].Verse[0].Verse = "ఆదియందు..."
+// --- Next / Prev లెక్క ---
+function getPrev(i,c){
+  if(c>1) return [i, c-1];
+  if(i>0) return [i-1, books[i-1].ch];
+  return null;
+}
+function getNext(i,c){
+  if(c < books[i].ch) return [i, c+1];
+  if(i < books.length-1) return [i+1, 1];
+  return null;
+}
+
+// --- పాత తెలుగు లోడ్ - ఇదే మునుపటిది - మార్చలేదు ---
 let ABBREV = ["gn","ex","lv","nm","dt","js","jg","rt","1sa","2sa","1ki","2ki","1ch","2ch","ezr","neh","est","job","psa","pro","ecc","sng","isa","jer","lam","ezk","dan","hos","jol","amo","oba","jon","mic","nam","hab","zep","hag","zec","mal","mat","mrk","luk","jhn","act","rom","1co","2co","gal","eph","php","col","1th","2th","1ti","2ti","tit","phm","heb","jas","1pe","2pe","1jn","2jn","3jn","jud","rev"];
 let oldTelugu = null;
 let newTelugu = null;
-
 function clean(t){ return String(t||"").replace(/<[^>]*>/g,"").trim(); }
-
-// పాత తెలుగు ఫైల్ నుండి వచనాలు తీయడం - అన్ని రూపాలకు పనిచేస్తుంది
 function getOldVerses(data, bookIdx, chapNum){
   try{
     let booksArr = data.Book || data.Books || data.books || (Array.isArray(data) ? data : null);
@@ -164,7 +253,7 @@ function getOldVerses(data, bookIdx, chapNum){
     let verses = ch.Verse || ch.Verses || ch.verses || ch.verse || [];
     if(!Array.isArray(verses)) return [];
     let out = [];
-    verses.forEach((v, idx)=>{
+    verses.forEach((v)=>{
       if(typeof v === "string") out.push(clean(v));
       else if(v && v.Verse) out.push(clean(v.Verse));
       else if(v && v.text) out.push(clean(v.text));
@@ -173,27 +262,18 @@ function getOldVerses(data, bookIdx, chapNum){
     return out;
   }catch(e){ return []; }
 }
-
-async function openChapter(i,c){
-  let b = books[i];
-  document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ పాత తెలుగు వచనాలు వస్తున్నాయి... 10 సెకన్లు ఆగండి</div>`;
-  window.scrollTo(0,0);
-
+async function fetchVerses(i,c){
   let verses = [];
   let label = "";
-
-  // మార్గం 1: పాత తెలుగు - TeOV - ముందు ఇదే ప్రయత్నం
   try{
     if(!oldTelugu){
       let r = await fetch("https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json");
-      if(!r.ok) throw new Error("old telugu load fail "+r.status);
+      if(!r.ok) throw new Error("old fail");
       oldTelugu = await r.json();
     }
     verses = getOldVerses(oldTelugu, i, c);
     if(verses.length) label = "✅ పాత తెలుగు - BSI Old Version";
   }catch(e){}
-
-  // మార్గం 2: పాత తెలుగు దొరకకపోతే - కొత్త తెలుగు IRV - ఖాళీ చూపించకుండా
   if(!verses.length){
     try{
       if(!newTelugu){
@@ -206,22 +286,91 @@ async function openChapter(i,c){
         let chs = bookObj.chapters || [];
         let vlist = chs[c-1] || [];
         vlist.forEach(v=> verses.push(clean(v)));
-        if(verses.length) label = "⚠️ పాత తెలుగు దొరకలేదు - కొత్త తెలుగులో చూపిస్తున్నాను";
+        if(verses.length) label = "⚠️ పాత తెలుగు దొరకలేదు - కొత్త తెలుగులో";
       }
     }catch(e2){}
   }
+  return {verses, label};
+}
 
-  if(verses.length){
-    let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b style="font-size:22px">${b.name} - ${c} అధ్యాయం</b><br><small style="color:green">${label}</small><br><br>`;
-    verses.forEach((txt, idx)=>{ html += `<div class="v"><b>${idx+1}</b> ${txt}</div>`; });
-    html += `<br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
-    document.getElementById('bibleView').innerHTML = html;
-  } else {
-    document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ పాత తెలుగు ఫైల్ లోడ్ అవ్వలేదు అండీ! నెట్ ఆన్ చేసి మళ్ళీ నొక్కండి.<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`;
+async function openChapter(i,c){
+  let b = books[i];
+  document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ పాత తెలుగు వచనాలు వస్తున్నాయి...</div>`;
+  window.scrollTo(0,0);
+  let data = await fetchVerses(i,c);
+  let verses = data.verses;
+  if(!verses.length){
+    document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది! మళ్ళీ నొక్కండి.<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`;
+    return;
   }
+  let prev = getPrev(i,c);
+  let next = getNext(i,c);
+  let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:22px">${b.name} - ${c} అధ్యాయం</b><br><small style="color:green">${data.label}</small><br>
+  <div class="tool"><button onclick="changeFont(-2)">A- చిన్నవి</button><button onclick="changeFont(2)">A+ పెద్దవి</button><button onclick="saveBookmark(${i},${c})">🔖 బుక్ మార్క్</button><button onclick="playChapterAudio(${i},${c})">🔊 వినండి</button></div>
+  <div class="nav"><button ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు అధ్యాయం</button><button ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత అధ్యాయం ⏭️</button></div>
+  <br>`;
+  verses.forEach((txt, idx)=>{ html += `<div class="v"><b>${idx+1}</b> ${txt}</div>`; });
+  html += `<div class="nav"><button ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు</button><button ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత ⏭️</button></div>
+  <br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
+  document.getElementById('bibleView').innerHTML = html;
+  applyFont();
+  // చివరిగా చదివినది గుర్తుపెట్టుకో - ఆటో బుక్ మార్క్
+  localStorage.setItem('bm_last', JSON.stringify({i:i,c:c,name: books[i].name+" - "+c+" అధ్యాయం"}));
   window.scrollTo(0,0);
 }
+
+// --- ఆడియో - ఫోన్ వాయిస్ తో వాక్యాలు చదవడం - మ్యూజిక్ కాదు ---
+function initAudio(){
+  let sel = document.getElementById('audioBook');
+  sel.innerHTML = "";
+  books.forEach((b,i)=>{ sel.innerHTML += `<option value="${i}">${b.name}</option>`; });
+  sel.onchange = updateAudioChaps;
+  updateAudioChaps();
+}
+function updateAudioChaps(){
+  let bi = parseInt(document.getElementById('audioBook').value||'0');
+  let cs = document.getElementById('audioChap');
+  cs.innerHTML = "";
+  for(let c=1;c<=books[bi].ch;c++){ cs.innerHTML += `<option value="${c}">${c} అధ్యాయం</option>`; }
+}
+function stopAudio(){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  document.getElementById('audioStatus').innerText = "⏹️ ఆపేశాను";
+}
+async function playAudio(){
+  let bi = parseInt(document.getElementById('audioBook').value||'0');
+  let ch = parseInt(document.getElementById('audioChap').value||'1');
+  playChapterAudio(bi, ch);
+}
+async function playChapterAudio(i,c){
+  // ఆడియో పేజీ లో ఉంటే - అక్కడ చూపించు, లేదంటే - బైబిల్ పేజీ లోనే ప్లే చేయి
+  let isAudioPage = document.getElementById('page-audio').style.display==='block';
+  if(!isAudioPage){
+    showPage('audio', document.getElementById('btn-audio'));
+    document.getElementById('audioBook').value = i;
+    updateAudioChaps();
+    document.getElementById('audioChap').value = c;
+  }
+  document.getElementById('audioStatus').innerText = "⏳ వచనాలు తెస్తున్నాను...";
+  let data = await fetchVerses(i,c);
+  if(!data.verses.length){ document.getElementById('audioStatus').innerText = "⚠️ వచనాలు రాలేదు!"; return; }
+  document.getElementById('audioText').innerHTML = `<b>${books[i].name} - ${c} అధ్యాయం</b><br>` + data.verses.map((t,idx)=>`<div class="v"><b>${idx+1}</b> ${t}</div>`).join("");
+  document.getElementById('audioStatus').innerText = "🔊 చదువుతున్నాను... " + books[i].name + " - " + c;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  let fullText = books[i].name + " " + c + " అధ్యాయం. " + data.verses.map((t,idx)=> (idx+1) + ". " + t).join(" ");
+  let ut = new SpeechSynthesisUtterance(fullText);
+  ut.lang = 'te-IN';
+  ut.rate = 0.9;
+  // తెలుగు వాయిస్ ఉంటే దాన్ని వాడు
+  let voices = speechSynthesis.getVoices();
+  let teVoice = voices.find(v=> (v.lang||"").toLowerCase().includes("te"));
+  if(teVoice) ut.voice = teVoice;
+  ut.onend = ()=>{ document.getElementById('audioStatus').innerText = "✅ అయిపోయింది!"; };
+  speechSynthesis.speak(ut);
+}
+initAudio();
 renderBooks();
+showHomeBookmark();
 </script>
 </body>
 </html>
