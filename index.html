@@ -4,12 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BM Mahima Sannidhi Bible</title>
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0A1A5C">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="jesus.jpg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:sans-serif;background:#0A1A5C}
@@ -24,7 +19,7 @@ body{margin:0;font-family:sans-serif;background:#0A1A5C}
 .title p{color:#FFE082;font-size:22px;font-weight:bold;margin:4px 0 12px}
 .verse{background:#1A237E;border:2px solid #FFD54F;border-radius:14px;padding:18px;margin:0 12px;text-align:center}
 .verse b{color:#FFD54F;font-size:22px}
-.verse p{font-size:25px;line-height:1.5;color:#fff;font-weight:bold;margin:10px 0}
+.verse p{font-size:26px;line-height:1.5;color:#fff;font-weight:bold;margin:10px 0}
 .verse small{color:#FFD54F;font-size:18px}
 .date{text-align:center;color:#fff;font-size:16px;font-weight:bold;line-height:1.6;padding:14px 0}
 .home{background:#22B573;color:#fff;border:0;width:140px;height:140px;border-radius:50%;font-size:22px;font-weight:bold;display:block;margin:0 auto 20px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
@@ -45,25 +40,21 @@ audio{width:100%;margin-top:8px}
 <button id="btn-prayer" onclick="showPage('prayer',this)"><span>🙏</span>ప్రార్థన</button>
 </div>
 
-<!-- HOME -->
 <div id="page-home">
-<img class="main-img" src="jesus.jpg">
+<img class="main-img" src="https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?w=800">
 <div class="title"><h1>BM Mahimasannidhi Bible</h1><p>బి.ఎమ్. మహిమ సన్నిధి బైబిల్</p></div>
 <div class="verse"><b>📖 ఈరోజు వాక్యం</b><p>యోహాను 2 : 5<br>ఆయన మీతో చెప్పునది చేయుడి</p><small>— యోహాను 2:5</small></div>
 <div class="date" id="dateLine"></div>
 <button class="home" onclick="showPage('audio',document.getElementById('btn-audio'))"><span>🎧</span>ఆడియో బైబిల్</button>
 </div>
 
-<!-- AUDIO -->
 <div id="page-audio" class="page">
 <h2>🎧 ఆడియో బైబిల్</h2>
 <div class="card"><b>యోహాను 3:16</b><br>దేవుడు లోకమును ఎంతో ప్రేమించెను.<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
 <div class="card"><b>కీర్తన 23</b><br>యెహోవా నా కాపరి, నాకు లేమి కలుగదు.<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio></div>
-<div class="card">మీ సొంత ఆడియో ఉంటే నాకు పంపండి, ఇక్కడ పెట్టి ఇస్తాను.</div>
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
 
-<!-- PRAYER -->
 <div id="page-prayer" class="page">
 <h2>🙏 ప్రార్థన</h2>
 <div class="card"><b>ఉదయ ప్రార్థన</b><br>ప్రభువా యేసయ్యా, ఈ రోజు మా కుటుంబాన్ని దీవించు. శాంతి, ఆరోగ్యం, సంతోషం ఇవ్వు. ఆమేన్.</div>
