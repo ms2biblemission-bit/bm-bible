@@ -1,1 +1,19 @@
-
+{
+  "name": "BM Bible - Mahima Sannidhi",
+  "short_name": "BM Bible",
+  "id": "/BM-Bible-App/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A1A5C",
+  "theme_color": "#0A1A5C",
+  "description": "BM Mahima Sannidhi - Old Telugu Bible",
+  "icons": [
+    {
+      "src": "jesus.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
