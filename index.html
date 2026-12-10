@@ -46,7 +46,6 @@ input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-
 <button id="btn-audio" onclick="showPage('audio',this)"><span>🎧</span>ఆడియో</button>
 <button id="btn-prayer" onclick="showPage('prayer',this)"><span>🙏</span>ప్రార్థన</button>
 </div>
-
 <div id="page-home">
 <div class="jesus-circle"><img src="jesus.jpg"></div>
 <div class="title"><h1>BM Mahimasannidhi Bible</h1><p>బి.ఎమ్. మహిమ సన్నిధి బైబిల్</p></div>
@@ -54,7 +53,6 @@ input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-
 <div class="date" id="dateLine"></div>
 <button class="home" onclick="showPage('bible',document.getElementById('btn-bible'))"><span>📖</span>బైబిల్ చదవండి</button>
 </div>
-
 <div id="page-bible" class="page">
 <h2>📖 పరిశుద్ధ బైబిల్ - తెలుగు</h2>
 <div id="searchBox"><input id="searchInput" placeholder="🔍 పుస్తకం వెతకండి... ఉదా: యోహాను" oninput="searchBook(this.value)"></div>
@@ -62,20 +60,17 @@ input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-
 <div id="bibleView"></div>
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
-
 <div id="page-audio" class="page">
 <h2>🎧 ఆడియో బైబిల్</h2>
 <div class="card"><b>యోహాను 3:16</b><br>దేవుడు లోకమును ఎంతో ప్రేమించెను.<br><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio></div>
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
-
 <div id="page-prayer" class="page">
 <h2>🙏 ప్రార్థన</h2>
 <div class="card"><b>ఉదయ ప్రార్థన</b><br>ప్రభువా యేసయ్యా, ఈ రోజు మా కుటుంబాన్ని దీవించు. శాంతి, ఆరోగ్యం, సంతోషం ఇవ్వు. ఆమేన్.</div>
 <div class="card"><b>మా తండ్రి ప్రార్థన</b><br>మా తండ్రీ పరలోకమందున్నవాడా, నీ నామము పరిశుద్ధపరచబడును గాక. నీ రాజ్యము వచ్చును గాక. ఆమేన్.</div>
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
-
 </div>
 <script>
 function showPage(id,btn){
@@ -88,7 +83,6 @@ window.scrollTo(0,0);
 }
 function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
 u();setInterval(u,1000);
-
 let books=[
 {eng:"Genesis",name:"ఆదికాండము",ch:50},{eng:"Exodus",name:"నిర్గమకాండము",ch:40},
 {eng:"Leviticus",name:"లేవీయకాండము",ch:27},{eng:"Numbers",name:"సంఖ్యాకాండము",ch:36},
@@ -148,74 +142,129 @@ document.getElementById('bibleView').innerHTML=`<div class="card"><button class=
 window.scrollTo(0,0);
 }
 
-// --- నేను మార్చిన కొత్త భాగం - ఇదే ---
-let teluguCode = null;
-async function getTeluguCode(){
-if(teluguCode) return teluguCode;
-try{
-let r = await fetch("https://api.getbible.net/v3/translations.json");
-let d = await r.json();
-for(let key in d){
-let txt = JSON.stringify(d[key]).toLowerCase();
-if(txt.includes("telugu")){
-teluguCode = key;
-break;
+// ===== నేను సరిచేసిన కొత్త భాగం - ఇదే ముఖ్యం =====
+let CODEMAP = {"Genesis":"GEN","Exodus":"EXO","Leviticus":"LEV","Numbers":"NUM","Deuteronomy":"DEU","Joshua":"JOS","Judges":"JDG","Ruth":"RUT","1 Samuel":"1SA","2 Samuel":"2SA","1 Kings":"1KI","2 Kings":"2KI","1 Chronicles":"1CH","2 Chronicles":"2CH","Ezra":"EZR","Nehemiah":"NEH","Esther":"EST","Job":"JOB","Psalms":"PSA","Proverbs":"PRO","Ecclesiastes":"ECC","Song of Solomon":"SNG","Isaiah":"ISA","Jeremiah":"JER","Lamentations":"LAM","Ezekiel":"EZK","Daniel":"DAN","Hosea":"HOS","Joel":"JOL","Amos":"AMO","Obadiah":"OBA","Jonah":"JON","Micah":"MIC","Nahum":"NAM","Habakkuk":"HAB","Zephaniah":"ZEP","Haggai":"HAG","Zechariah":"ZEC","Malachi":"MAL","Matthew":"MAT","Mark":"MRK","Luke":"LUK","John":"JHN","Acts":"ACT","Romans":"ROM","1 Corinthians":"1CO","2 Corinthians":"2CO","Galatians":"GAL","Ephesians":"EPH","Philippians":"PHP","Colossians":"COL","1 Thessalonians":"1TH","2 Thessalonians":"2TH","1 Timothy":"1TI","2 Timothy":"2TI","Titus":"TIT","Philemon":"PHM","Hebrews":"HEB","James":"JAS","1 Peter":"1PE","2 Peter":"2PE","1 John":"1JN","2 John":"2JN","3 John":"3JN","Jude":"JUD","Revelation":"REV"};
+let teluguCache = null;
+let teluguID = null;
+
+function clean(t){ return String(t||"").replace(/<[^>]*>/g,"").trim(); }
+
+// HelloAO simple.json నుండి వచనాలు తీయడం - సరైన పద్ధతి
+function parseHelloAO(data){
+  let verses = [];
+  let content = null;
+  if(data.chapter && data.chapter.content) content = data.chapter.content;
+  else if(data.content) content = data.content;
+  else if(Array.isArray(data)) content = data;
+  if(content){
+    content.forEach(item=>{
+      if(item && item.type === "verse"){
+        verses.push({num: item.number, text: clean(item.text)});
+      } else if(item && item.type === "heading"){
+        // heading ను వదిలేయి
+      } else if(typeof item === "string"){
+        verses.push({num: verses.length+1, text: clean(item)});
+      }
+    });
+  }
+  // పాత ఫార్మాట్ కూడా చూడు
+  if(!verses.length && data.verses){
+    data.verses.forEach((v,idx)=>{ verses.push({num: v.number||v.verse||idx+1, text: clean(v.text||v.content||"")}); });
+  }
+  return verses;
 }
+
+async function getTeluguID(){
+  if(teluguID) return teluguID;
+  try{
+    let r = await fetch("https://bible.helloao.org/api/available_translations.json");
+    let d = await r.json();
+    let list = d.translations || [];
+    // ముందు - language == tel / te అయినది వెతుకు
+    let f = list.find(t=> (t.language||"").toLowerCase().startsWith("tel") || (t.language||"").toLowerCase()==="te");
+    if(!f) f = list.find(t=> JSON.stringify(t).toLowerCase().includes("telugu"));
+    if(f) teluguID = f.id;
+  }catch(e){}
+  return teluguID;
 }
-}catch(e){}
-if(!teluguCode) teluguCode = "telugu";
-return teluguCode;
-}
+
 async function openChapter(i,c){
-let b = books[i];
-let bookNum = i + 1;
-document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ తెలుగు వచనాలు వస్తున్నాయి...</div>`;
-window.scrollTo(0,0);
-try{
-let code = await getTeluguCode();
-let res = await fetch(`https://api.getbible.net/v3/${code}/${bookNum}/${c}.json`);
-if(!res.ok) throw new Error("fail");
-let data = await res.json();
-let verses = data.verses || [];
-if(!verses.length && Array.isArray(data)) verses = data;
-if(!verses.length && typeof data === "object"){
-for(let k in data){ if(!isNaN(k)) verses.push({verse:k, text:data[k]}); }
-}
-if(!verses.length) throw new Error("no verses");
-let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b style="font-size:22px">${b.name} - ${c} అధ్యాయం</b><br><br>`;
-verses.forEach((v, idx)=>{
-let num = v.verse || v.number || (idx+1);
-let txt = v.text || v.content || "";
-if(typeof v === "string"){ txt = v; num = idx+1; }
-txt = String(txt).replace(/<[^>]*>/g, "");
-html += `<div class="v"><b>${num}</b> ${txt}</div>`;
-});
-html += `<br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
-document.getElementById('bibleView').innerHTML = html;
-}catch(e){
-try{
-let codeMap = {"Genesis":"GEN","Exodus":"EXO","Leviticus":"LEV","Numbers":"NUM","Deuteronomy":"DEU","Joshua":"JOS","Judges":"JDG","Ruth":"RUT","1 Samuel":"1SA","2 Samuel":"2SA","1 Kings":"1KI","2 Kings":"2KI","1 Chronicles":"1CH","2 Chronicles":"2CH","Ezra":"EZR","Nehemiah":"NEH","Esther":"EST","Job":"JOB","Psalms":"PSA","Proverbs":"PRO","Ecclesiastes":"ECC","Song of Solomon":"SNG","Isaiah":"ISA","Jeremiah":"JER","Lamentations":"LAM","Ezekiel":"EZK","Daniel":"DAN","Hosea":"HOS","Joel":"JOL","Amos":"AMO","Obadiah":"OBA","Jonah":"JON","Micah":"MIC","Nahum":"NAM","Habakkuk":"HAB","Zephaniah":"ZEP","Haggai":"HAG","Zechariah":"ZEC","Malachi":"MAL","Matthew":"MAT","Mark":"MRK","Luke":"LUK","John":"JHN","Acts":"ACT","Romans":"ROM","1 Corinthians":"1CO","2 Corinthians":"2CO","Galatians":"GAL","Ephesians":"EPH","Philippians":"PHP","Colossians":"COL","1 Thessalonians":"1TH","2 Thessalonians":"2TH","1 Timothy":"1TI","2 Timothy":"2TI","Titus":"TIT","Philemon":"PHM","Hebrews":"HEB","James":"JAS","1 Peter":"1PE","2 Peter":"2PE","1 John":"1JN","2 John":"2JN","3 John":"3JN","Jude":"JUD","Revelation":"REV"};
-let code2 = codeMap[b.eng] || "GEN";
-let r2 = await fetch("https://bible.helloao.org/api/available_translations.json");
-let d2 = await r2.json();
-let list = d2.translations || d2;
-let found = list.find(t => JSON.stringify(t).toLowerCase().includes("telugu"));
-let tid = found ? found.id : "BSB";
-let res2 = await fetch(`https://bible.helloao.org/api/${tid}/${code2}/${c}.simple.json`);
-let data2 = await res2.json();
-let verses2 = data2.verses || [];
-let html = `<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><br>`;
-verses2.forEach((v, idx)=>{
-let txt = (typeof v === "string" ? v : v.text || "").replace(/<[^>]*>/g, "");
-html += `<div class="v"><b>${v.number || idx+1}</b> ${txt}</div>`;
-});
-html += `</div>`;
-document.getElementById('bibleView').innerHTML = html;
-}catch(e2){
-document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది అండీ! 5 సెకన్లు ఆగి మళ్ళీ నొక్కండి.<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`;
-}
-}
-window.scrollTo(0,0);
+  let b = books[i];
+  let code = CODEMAP[b.eng] || "GEN";
+  document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ తెలుగు వచనాలు వస్తున్నాయి... దయచేసి 10 సెకన్లు ఆగండి</div>`;
+  window.scrollTo(0,0);
+
+  let verses = [];
+  let errorMsg = "";
+
+  // మార్గం 1: HelloAO - తెలుగు
+  try{
+    let tid = await getTeluguID();
+    if(tid){
+      let res = await fetch(`https://bible.helloao.org/api/${tid}/${code}/${c}.simple.json`);
+      if(res.ok){
+        let data = await res.json();
+        verses = parseHelloAO(data);
+      } else { errorMsg = "HelloAO: " + res.status; }
+    } else { errorMsg = "Telugu ID దొరకలేదు"; }
+  }catch(e){ errorMsg = "HelloAO fail: " + e.message; }
+
+  // మార్గం 2: thiagobodruk - te_irvtel.json - ఒక్క ఫైల్ లో పూర్తి తెలుగు బైబిల్
+  if(!verses.length){
+    try{
+      if(!teluguCache){
+        let r2 = await fetch("https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/te_irvtel.json");
+        if(!r2.ok) throw new Error("te_irvtel " + r2.status);
+        teluguCache = await r2.json();
+      }
+      // teluguCache రూపం: [{abbrev, chapters:[...]}] లేదా {books:[...]}
+      let allBooks = Array.isArray(teluguCache) ? teluguCache : (teluguCache.books || teluguCache.data || []);
+      let bookObj = allBooks.find(x=> (x.abbrev||x.abbr||x.id||"").toUpperCase()===code);
+      if(!bookObj && allBooks[i]) bookObj = allBooks[i];
+      if(bookObj){
+        let chs = bookObj.chapters || bookObj.chapter || bookObj.c || [];
+        let chObj = null;
+        if(Array.isArray(chs)) chObj = chs[c-1] || chs.find(x=> x.chapter==c || x.number==c);
+        else if(chs && typeof chs==="object") chObj = chs[c] || chs[String(c)];
+        let vlist = [];
+        if(chObj){
+          if(Array.isArray(chObj)) vlist = chObj;
+          else if(chObj.verses) vlist = chObj.verses;
+          else if(chObj.content) vlist = chObj.content;
+          else if(typeof chObj==="object"){
+            Object.keys(chObj).forEach(k=>{ if(!isNaN(k)) vlist.push({verse:k, text: chObj[k]}); });
+          }
+        }
+        vlist.forEach((v,idx)=>{
+          if(typeof v==="string") verses.push({num: idx+1, text: clean(v)});
+          else if(v && (v.text||v.content||v.verse_text)) verses.push({num: v.verse||v.number||v.verse_number||idx+1, text: clean(v.text||v.content||v.verse_text)});
+          else if(v && v.type==="verse") verses.push({num: v.number||idx+1, text: clean(v.text)});
+        });
+      }
+    }catch(e2){ errorMsg += " | thiagobodruk fail: " + e2.message; }
+  }
+
+  // మార్గం 3: BSB English - కనీసం ఖాళీ చూపించకుండా
+  if(!verses.length){
+    try{
+      let r3 = await fetch(`https://bible.helloao.org/api/BSB/${code}/${c}.simple.json`);
+      if(r3.ok){ verses = parseHelloAO(await r3.json()); }
+    }catch(e3){}
+  }
+
+  if(verses.length){
+    let isEnglish = false;
+    // తెలుగు అక్షరం ఉందా చూడు
+    let sample = verses.slice(0,3).map(v=>v.text).join(" ");
+    if(!/[\u0C00-\u0C7F]/.test(sample)) isEnglish = true;
+    let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b style="font-size:22px">${b.name} - ${c} అధ్యాయం</b>` + (isEnglish ? `<br><small style="color:#7A0C1D">⚠️ తెలుగు దొరకలేదు - English లో చూపిస్తున్నాను</small>` : `<br><small style="color:green">✅ తెలుగులో</small>`) + `<br><br>`;
+    verses.forEach(v=>{ html += `<div class="v"><b>${v.num}</b> ${v.text}</div>`; });
+    html += `<br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
+    document.getElementById('bibleView').innerHTML = html;
+  } else {
+    document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ వచనాలు రాలేదు అండీ!<br><small>${errorMsg}</small><br><br>నెట్ ఆన్ చేసి మళ్ళీ నొక్కండి.<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`;
+  }
+  window.scrollTo(0,0);
 }
 renderBooks();
 </script>
