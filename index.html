@@ -15,9 +15,9 @@
 body{margin:0;font-family:sans-serif;background:#0A1A5C}
 .app{max-width:480px;margin:auto;background:#0A1A5C;min-height:100vh}
 .top{display:flex;background:#7A0C1D;text-align:center}
-.top button{flex:1;background:none;border:0;color:#fff;font-size:15px;font-weight:bold;padding:12px 2px 10px;cursor:pointer}
+.top button{flex:1;background:none;border:0;color:#fff;font-size:18px;font-weight:bold;padding:12px 2px 10px;cursor:pointer}
 .top button.active{color:#FFD54F;border-bottom:4px solid #FFD54F}
-.top span{font-size:28px;display:block}
+.top span{font-size:30px;display:block}
 .main-img{width:100%;display:block;max-height:520px;object-fit:cover}
 .title{text-align:center;padding:14px 10px 0}
 .title h1{color:#F5D67B;font-size:32px;margin:0}
@@ -43,8 +43,6 @@ audio{width:100%;margin-top:8px}
 <button id="btn-home" class="active" onclick="showPage('home',this)"><span>🏠</span>హోమ్</button>
 <button id="btn-audio" onclick="showPage('audio',this)"><span>🎧</span>ఆడియో బైబిల్</button>
 <button id="btn-prayer" onclick="showPage('prayer',this)"><span>🙏</span>ప్రార్థన</button>
-<button id="btn-songs" onclick="showPage('songs',this)"><span>🎵</span>పాటలు</button>
-<button id="btn-verse" onclick="showPage('verse',this)"><span>📖</span>వాక్యం</button>
 </div>
 
 <!-- HOME -->
@@ -74,30 +72,10 @@ audio{width:100%;margin-top:8px}
 <button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
 
-<!-- SONGS -->
-<div id="page-songs" class="page">
-<h2>🎵 పాటలు</h2>
-<div class="card"><b>1. యేసయ్యా నా ప్రాణమా</b><br>నీవే నా ఆధారము, నీవే నా జీవము</div>
-<div class="card"><b>2. మహిమ సన్నిధిలో</b><br>నిన్ను ఆరాధింతును, నా యేసయ్యా</div>
-<div class="card"><b>3. నీ కృప చాలునయ్యా</b><br>నీ ప్రేమే చాలునయ్యా, నా జీవితమంతా</div>
-<div class="card"><b>4. హల్లెలూయా పాడెదము</b><br>యేసు రాజుకు స్తోత్రము, మహిమ రాజుకు స్తోత్రము</div>
-<button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
-</div>
-
-<!-- VERSE -->
-<div id="page-verse" class="page">
-<h2>📖 వాక్యం</h2>
-<div class="card"><b>యోహాను 14:6</b><br>"నేను మార్గమును, సత్యమును, జీవమును"</div>
-<div class="card"><b>యోహాను 3:16</b><br>"దేవుడు లోకమును ఎంతో ప్రేమించెను"</div>
-<div class="card"><b>కీర్తన 23:1</b><br>"యెహోవా నా కాపరి, నాకు లేమి కలుగదు"</div>
-<div class="card"><b>యోహాను 2:5</b><br>"ఆయన మీతో చెప్పునది చేయుడి"</div>
-<button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
-</div>
-
 </div>
 <script>
 function showPage(id,btn){
-['home','audio','prayer','songs','verse'].forEach(x=>{
+['home','audio','prayer'].forEach(x=>{
 document.getElementById('page-'+x).style.display = (x===id ? 'block' : 'none');
 });
 document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));
