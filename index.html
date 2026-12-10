@@ -1,1 +1,42 @@
-
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BM Mahima Sannidhi Bible</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#0A1A5C}
+.app{max-width:480px;margin:auto;background:#0A1A5C}
+.top{display:flex;background:#7A0C1D;justify-content:space-around;padding:14px 0 0;text-align:center}
+.top div{flex:1;font-size:20px;font-weight:bold;color:#fff;padding-bottom:12px}
+.top div.active{color:#FFD54F;border-bottom:4px solid #FFD54F}
+.top span{font-size:30px;display:block}
+.main-img{width:100%;display:block;max-height:520px;object-fit:cover}
+.title{text-align:center;padding:14px 10px 0}
+.title h1{color:#F5D67B;font-size:32px;margin:0}
+.title p{color:#FFE082;font-size:22px;font-weight:bold;margin:4px 0 12px}
+.verse{background:#1A237E;border:2px solid #FFD54F;border-radius:14px;padding:18px;margin:0 12px;text-align:center}
+.verse b{color:#FFD54F;font-size:22px}
+.verse p{font-size:25px;line-height:1.5;color:#fff;font-weight:bold;margin:10px 0}
+.verse small{color:#FFD54F;font-size:18px}
+.date{text-align:center;color:#fff;font-size:16px;font-weight:bold;line-height:1.6;padding:14px 0}
+.home{background:#22B573;color:#fff;border:0;width:140px;height:140px;border-radius:50%;font-size:22px;font-weight:bold;display:block;margin:0 auto 20px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.home span{font-size:56px;display:block}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="active"><span>🎧</span>ఆడియో బైబిల్</div><div><span>🙏</span>ప్రార్థన</div><div><span>•••</span>మరిన్ని</div></div>
+<img class="main-img" src="jesus.jpg">
+<div class="title"><h1>BM Mahimasannidhi Bible</h1><p>బి.ఎమ్. మహిమ సన్నిధి బైబిల్</p></div>
+<div class="verse"><b>📖 ఈరోజు వాక్యం</b><p>యోహాను 2 : 5<br>ఆయన మీతో చెప్పునది చేయుడి</p><small>— యోహాను 2:5</small></div>
+<div class="date" id="dateLine"></div>
+<button class="home"><span>🏠</span>హోమ్</button>
+</div>
+<script>
+function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
+u();setInterval(u,1000);
+</script>
+</body>
+</html>
