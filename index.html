@@ -10,44 +10,56 @@
 body{margin:0;font-family:sans-serif;background:#0A1A5C}
 .app{max-width:480px;margin:auto;background:#0A1A5C;min-height:100vh}
 .top{display:flex;background:#7A0C1D;text-align:center}
-.top button{flex:1;background:none;border:0;color:#fff;font-size:18px;font-weight:bold;padding:12px 2px 10px;cursor:pointer}
+.top button{flex:1;background:none;border:0;color:#fff;font-size:16px;font-weight:bold;padding:12px 1px 10px;cursor:pointer}
 .top button.active{color:#FFD54F;border-bottom:4px solid #FFD54F}
-.top span{font-size:30px;display:block}
-/* యేసు ముఖం మాత్రమే - సర్కిల్ లో */
-.jesus-circle{width:280px;height:280px;border-radius:50%;overflow:hidden;margin:18px auto 5px;border:4px solid #FFD54F;box-shadow:0 0 20px #FFD54F88}
-.jesus-circle img{width:100%;height:100%;object-fit:cover;object-position:center 38%;transform:scale(1.65)}
+.top span{font-size:26px;display:block}
+/* జీసస్ ఫోటో - సర్కిల్ లో - కిందకి జరిపింది */
+.jesus-circle{width:280px;height:280px;border-radius:50%;overflow:hidden;margin:35px auto 8px;border:4px solid #FFD54F}
+.jesus-circle img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
 .title{text-align:center;padding:10px 10px 0}
-.title h1{color:#F5D67B;font-size:32px;margin:0}
+.title h1{color:#F5D67B;font-size:30px;margin:0}
 .title p{color:#FFE082;font-size:22px;font-weight:bold;margin:4px 0 12px}
-.verse{background:#1A237E;border:2px solid #FFD54F;border-radius:14px;padding:18px;margin:0 12px;text-align:center}
-.verse b{color:#FFD54F;font-size:22px}
-.verse p{font-size:26px;line-height:1.5;color:#fff;font-weight:bold;margin:10px 0}
-.verse small{color:#FFD54F;font-size:18px}
+.verse{background:#1A237E;border:2px solid #FFD54F;border-radius:14px;padding:22px 18px;margin:0 12px;text-align:center}
+.verse p{font-size:28px;line-height:1.6;color:#fff;font-weight:bold;margin:0}
 .date{text-align:center;color:#fff;font-size:16px;font-weight:bold;line-height:1.6;padding:14px 0}
-.home{background:#22B573;color:#fff;border:0;width:140px;height:140px;border-radius:50%;font-size:22px;font-weight:bold;display:block;margin:0 auto 20px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.home{background:#22B573;color:#fff;border:0;width:140px;height:140px;border-radius:50%;font-size:22px;font-weight:bold;display:block;margin:0 auto 20px}
 .home span{font-size:56px;display:block}
 .page{display:none;padding:15px 12px 20px}
 .page h2{color:#FFD54F;text-align:center;margin:5px 0 15px;font-size:26px}
 .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;color:#222;line-height:1.7;font-size:18px}
 .card b{color:#7A0C1D}
+.book{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:19px;font-weight:bold;color:#222;cursor:pointer;display:flex;justify-content:space-between}
+.book span{color:#7A0C1D}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chap button{background:#FFD54F;border:0;width:48px;height:48px;border-radius:10px;font-size:17px;font-weight:bold}
 audio{width:100%;margin-top:8px}
 .back{background:#22B573;color:#fff;border:0;padding:12px 22px;border-radius:25px;font-size:17px;font-weight:bold;display:block;margin:15px auto}
+input{width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;margin-bottom:12px}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
 <button id="btn-home" class="active" onclick="showPage('home',this)"><span>🏠</span>హోమ్</button>
-<button id="btn-audio" onclick="showPage('audio',this)"><span>🎧</span>ఆడియో బైబిల్</button>
+<button id="btn-bible" onclick="showPage('bible',this)"><span>📖</span>బైబిల్</button>
+<button id="btn-audio" onclick="showPage('audio',this)"><span>🎧</span>ఆడియో</button>
 <button id="btn-prayer" onclick="showPage('prayer',this)"><span>🙏</span>ప్రార్థన</button>
 </div>
 
 <div id="page-home">
 <div class="jesus-circle"><img src="jesus.jpg"></div>
 <div class="title"><h1>BM Mahimasannidhi Bible</h1><p>బి.ఎమ్. మహిమ సన్నిధి బైబిల్</p></div>
-<div class="verse"><b>📖 ఈరోజు వాక్యం</b><p>యోహాను 2 : 5<br>ఆయన మీతో చెప్పునది చేయుడి</p><small>— యోహాను 2:5</small></div>
+<div class="verse"><p>యోహాను 2 : 5<br>ఆయన మీతో చెప్పునది చేయుడి</p></div>
 <div class="date" id="dateLine"></div>
-<button class="home" onclick="showPage('audio',document.getElementById('btn-audio'))"><span>🎧</span>ఆడియో బైబిల్</button>
+<button class="home" onclick="showPage('bible',document.getElementById('btn-bible'))"><span>📖</span>బైబిల్ చదవండి</button>
+</div>
+
+<div id="page-bible" class="page">
+<h2>📖 పరిశుద్ధ బైబిల్</h2>
+<input placeholder="🔍 పుస్తకం వెతకండి... ఉదా: యోహాను" oninput="searchBook(this.value)">
+<div id="bookList"></div>
+<div id="bibleView"></div>
+<button class="back" onclick="showPage('home',document.getElementById('btn-home'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
 
 <div id="page-audio" class="page">
@@ -67,7 +79,7 @@ audio{width:100%;margin-top:8px}
 </div>
 <script>
 function showPage(id,btn){
-['home','audio','prayer'].forEach(x=>{
+['home','bible','audio','prayer'].forEach(x=>{
 document.getElementById('page-'+x).style.display = (x===id ? 'block' : 'none');
 });
 document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));
@@ -76,6 +88,41 @@ window.scrollTo(0,0);
 }
 function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
 u();setInterval(u,1000);
+
+// --- బైబిల్ డేటా ---
+let books=[
+{name:"ఆదికాండము",ch:50,verses:["1. ఆదియందు దేవుడు భూమ్యాకాశములను సృజించెను.","2. భూమి నిరాకారముగాను శూన్యముగాను ఉండెను.","3. దేవుడు వెలుగు కలుగును గాక అనెను, వెలుగు కలిగెను."]},
+{name:"కీర్తనలు",ch:150,verses:["1. యెహోవా నా కాపరి, నాకు లేమి కలుగదు.","2. పచ్చికగల చోట్ల ఆయన నన్ను పరుండజేయుచున్నాడు.","3. నా ప్రాణమునకు ఆయన సేద దీర్చుచున్నాడు."]},
+{name:"మత్తయి",ch:28,verses:["1. అబ్రాహాము కుమారుడగు దావీదు కుమారుడైన యేసుక్రీస్తు వంశావళి.","16. యాకోబు మరియ భర్తయైన యోసేపును కనెను."]},
+{name:"మార్కు",ch:16,verses:["1. దేవుని కుమారుడైన యేసుక్రీస్తు సువార్త ప్రారంభము.","15. మీరు సర్వలోకమునకు వెళ్లి సర్వసృష్టికి సువార్త ప్రకటించుడి."]},
+{name:"లూకా",ch:24,verses:["1. మహా ఘనుడవగు థెయొఫిలా, మా మధ్య నిశ్చయముగా జరిగిన కార్యములను గూర్చి.","2. ఆదినుండి కన్నులార చూచినవారు మాకు అప్పగించిన ప్రకారము."]},
+{name:"యోహాను",ch:21,verses:["1. ఆదియందు వాక్యముండెను, వాక్యము దేవునియొద్ద ఉండెను, వాక్యము దేవుడైయుండెను.","2:5. ఆయన మీతో చెప్పునది చేయుడి.","3:16. దేవుడు లోకమును ఎంతో ప్రేమించెను. కాగా ఆయన తన అద్వితీయకుమారుని నమ్మువాడు నశింపక నిత్యజీవము పొందునట్లు ఆయనను అనుగ్రహించెను."]},
+{name:"అపొస్తలుల కార్యములు",ch:28,verses:["1. ఓ థెయొఫిలా, యేసు చేయనారంభించిన వాటినన్నిటిని గూర్చియు.","8. పరిశుద్ధాత్మ మీ మీదికి వచ్చినప్పుడు మీరు శక్తినొందెదరు."]},
+{name:"ప్రకటన",ch:22,verses:["1. జీవజలముల నదిని ఆయన నాకు చూపెను.","20. ఇదిగో నేను త్వరగా వచ్చుచున్నాను. ఆమేన్, ప్రభువైన యేసూ రమ్ము."]}
+];
+function renderBooks(filter=""){
+let html="";
+books.forEach((b,i)=>{
+if(filter && !b.name.includes(filter)) return;
+html+=`<div class="book" onclick="openBook(${i})">${b.name}<span>${b.ch} అధ్యాయాలు ›</span></div>`;
+});
+document.getElementById('bookList').innerHTML=html;
+document.getElementById('bibleView').innerHTML="";
+}
+function searchBook(v){renderBooks(v)}
+function openBook(i){
+let b=books[i];
+let chHtml="";
+for(let c=1;c<=b.ch;c++){chHtml+=`<button onclick="openChapter(${i},${c})">${c}</button>`}
+document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name}</b><br>అధ్యాయం ఎంచుకోండి:<div class="chap">${chHtml}</div></div>`;
+window.scrollTo(0,0);
+}
+function openChapter(i,c){
+let b=books[i];
+document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><br>${b.verses.join('<br><br>')}<br><br><i>మిగతా వచనాలు త్వరలో...</i></div>`;
+window.scrollTo(0,0);
+}
+renderBooks();
 </script>
 </body>
 </html>
