@@ -14,7 +14,10 @@ body{margin:0;font-family:sans-serif;background:#FFF8E1}
 .top button{flex:1;background:none;border:0;color:#FFD9D9;font-size:16px;font-weight:bold;padding:12px 1px 10px;cursor:pointer}
 .top button.active{color:#FFD54F;border-bottom:4px solid #FFD54F}
 .top span{font-size:26px;display:block}
-.jesus-circle{width:280px;height:280px;border-radius:50%;overflow:hidden;margin:35px auto 8px;border:4px solid #D4AF37}
+.topDateBar{text-align:center;background:#FFF3C4;border-bottom:2px solid #D4AF37;padding:12px 10px 10px}
+.topDateBar .maranatha{color:#7A0C1D;font-size:22px;font-weight:bold;margin:0}
+.topDateBar .dateLine{color:#222;font-size:16px;font-weight:bold;line-height:1.7;margin:4px 0 0}
+.jesus-circle{width:280px;height:280px;border-radius:50%;overflow:hidden;margin:22px auto 8px;border:4px solid #D4AF37}
 .jesus-circle img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
 .title{text-align:center;padding:10px 10px 0}
 .title h1{color:#7A0C1D;font-size:30px;margin:0}
@@ -24,7 +27,6 @@ body{margin:0;font-family:sans-serif;background:#FFF8E1}
 .daily{background:#FFF3C4;border:2px solid #D4AF37;border-radius:14px;padding:16px;margin:14px 12px;text-align:center;color:#222}
 .daily b{color:#7A0C1D;font-size:19px}
 .daily p{font-size:21px;line-height:1.7;font-weight:bold;margin:8px 0 0;color:#222}
-.date{text-align:center;color:#555;font-size:16px;font-weight:bold;line-height:1.6;padding:14px 0}
 .home{background:#22B573;color:#fff;border:0;width:140px;height:140px;border-radius:50%;font-size:22px;font-weight:bold;display:block;margin:0 auto 20px}
 .home span{font-size:56px;display:block}
 .homeBookmarkBox{background:#FFECB3;border:2px solid #D4AF37;border-radius:14px;padding:14px;margin:0 12px;text-align:center;cursor:pointer}
@@ -84,11 +86,14 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #FFD54F
 </div>
 
 <div id="page-home">
+<div class="topDateBar">
+<p class="maranatha">🙏 మరనాత</p>
+<div class="dateLine" id="dateLine"></div>
+</div>
 <div class="jesus-circle"><img src="jesus.jpg"></div>
 <div class="title"><h1>BM Mahimasannidhi Bible</h1><p>బి.ఎమ్. మహిమ సన్నిధి బైబిల్</p></div>
 <div class="verse"><p>యోహాను 2 : 5<br>ఆయన మీతో చెప్పునది చేయుడి</p></div>
 <div class="daily"><b>📖 ఈ రోజు వాక్యం - <span id="dailyRef"></span></b><p id="dailyText"></p></div>
-<div class="date" id="dateLine"></div>
 <div id="homeBookmark"></div>
 <button class="home" onclick="showPage('bible',document.getElementById('btn-bible'))"><span>📖</span>బైబిల్ చదవండి</button>
 </div>
@@ -174,7 +179,13 @@ window.scrollTo(0,0);
 if(id==='apps'){ showAppsSaved(); }
 if(id==='home') showHomeBookmark();
 }
-function u(){let n=new Date();let mo=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;document.getElementById('dateLine').innerHTML=mo[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear()+' • '+d[n.getDay()]+'<br>🕐 '+(h<10?'0':'')+h+':'+(m<10?'0':'')+m+' '+ap;}
+function u(){
+let n=new Date();
+let d=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
+let h=n.getHours();let m=n.getMinutes();let ap=h>=12?'PM':'AM';h=h%12;if(h==0)h=12;
+let dd=String(n.getDate()).padStart(2,'0');let mm=String(n.getMonth()+1).padStart(2,'0');let yy=n.getFullYear();
+document.getElementById('dateLine').innerHTML='📅 తేదీ : '+dd+' - '+mm+' - '+yy+'<br>📆 వారము : '+d[n.getDay()]+' &nbsp; | &nbsp; 🕐 టైమ్ : '+(h<10?'0':'')+h+' : '+(m<10?'0':'')+m+' '+ap;
+}
 u();setInterval(u,1000);
 let dailyVerses=[["కీర్తనలు 23:1","యెహోవా నా కాపరి; నాకు లేమి కలుగదు."],["యోహాను 3:16","దేవుడు లోకమును ఎంతో ప్రేమించెను."],["యెషయా 41:10","భయపడకుము, నేను నీకు తోడైయున్నాను."],["ఫిలిప్పీ 4:13","నన్ను బలపరచువానియందు నేను సమస్తమును చేయగలను."],["కీర్తనలు 46:1","దేవుడు మనకు ఆశ్రయమును దుర్గమునైయున్నాడు."],["రోమా 8:28","దేవుని ప్రేమించువారికి మేలుకలుగుటకై సమస్తమును సమకూడి జరుగుచున్నవని యెరుగుదుము."],["యిర్మీయా 29:11","నన్ను గూర్చి నేను ఉద్దేశించిన సంగతులను నేనెరుగుదును."],["మత్తయి 11:28","ప్రయాసపడి భారము మోసికొనుచున్న సమస్త జనులారా, నా యొద్దకు రండి."],["కీర్తనలు 121:1-2","యెహోవావలననే నాకు సహాయము కలుగును."],["సామెతలు 3:5","నీ పూర్ణహృదయముతో యెహోవాయందు నమ్మకముంచుము."],["యోహాను 14:27","శాంతిని మీకు అనుగ్రహించి వెళ్లుచున్నాను."],["యెషయా 40:31","యెహోవాకొరకు కనిపెట్టుకొనువారు నూతన బలము పొందుదురు."],["1 పేతురు 5:7","మీ చింత యావత్తు ఆయనమీద వేయుడి."],["కీర్తనలు 34:8","యెహోవా ఉత్తముడని రుచిచూచి తెలిసికొనుడి."],["గలతీ 5:22","ఆత్మఫలమేమనగా ప్రేమ, సంతోషము, సమాధానము."],["మీకా 6:8","న్యాయముగా నడుచుకొనుటయు, కనికరమును ప్రేమించుటయు."],["హెబ్రీ 11:1","విశ్వాసము నిరీక్షింపబడువాటియొక్క నిజ స్వరూపమును."],["కీర్తనలు 119:105","నీ వాక్యము నా పాదములకు దీపమును."],["మత్తయి 6:33","మొదట ఆయన రాజ్యమును ఆయన నీతిని వెదకుడి."],["యోహాను 10:10","నేను జీవమును సమృద్ధిగా కలుగుటకే వచ్చితిని."],["కీర్తనలు 37:4","యెహోవానుబట్టి సంతోషించుము."],["రోమా 12:12","నిరీక్షణగలవారై సంతోషించుడి."],["2 కొరింథీ 5:17","క్రీస్తునందున్నయెడల వాడు నూతన సృష్టి."],["కీర్తనలు 27:1","యెహోవా నాకు వెలుగును నా రక్షణయునైయున్నాడు."],["యెషయా 54:10","నా కృప నిన్ను విడిచిపోదు."],["యాకోబు 1:5","జ్ఞానము కొదువగా ఉన్నయెడల దేవుని అడుగవలెను."],["కీర్తనలు 90:12","మాకు జ్ఞానహృదయము కలుగునట్లుగా నేర్పుము."],["1 యోహాను 4:19","ఆయన మొదట మనలను ప్రేమించెను."],["ఫిలిప్పీ 4:6","దేనినిగూర్చియు చింతపడకుడి."],["కీర్తనలు 100:4","కృతజ్ఞతతో ఆయన గుమ్మములలో ప్రవేశించుడి."],["ప్రకటన 21:4","ఆయన వారి కన్నుల ప్రతి బాష్పబిందువును తుడిచివేయును."]
 ];
@@ -360,15 +371,46 @@ let ABBREV = ["gn","ex","lv","nm","dt","js","jg","rt","1sa","2sa","1ki","2ki","1
 let oldTelugu = null; let kjvData = null;
 function clean(t){ return String(t||"").replace(/<[^>]*>/g,"").trim(); }
 function getOldVerses(data, bookIdx, chapNum){ try{ let booksArr = data.Book || data.Books || data.books || (Array.isArray(data) ? data : null); if(!booksArr) return []; let bk = booksArr[bookIdx]; if(!bk) return []; let chaps = bk.Chapter || bk.Chapters || bk.chapters || bk.chap || []; let ch = chaps[chapNum-1]; if(!ch) return []; let verses = ch.Verse || ch.Verses || ch.verses || ch.verse || []; if(!Array.isArray(verses)) return []; let out = []; verses.forEach((v)=>{ if(typeof v === "string") out.push(clean(v)); else if(v && v.Verse) out.push(clean(v.Verse)); else if(v && v.text) out.push(clean(v.text)); else if(v && v.verse) out.push(clean(v.verse)); }); return out; }catch(e){ return []; } }
-async function fetchTelugu(i,c){ try{ if(!oldTelugu){ let r = await fetch("https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json"); if(!r.ok) throw new Error("old fail"); oldTelugu = await r.json(); } return getOldVerses(oldTelugu,i,c); }catch(e){ return []; } }
+async function fetchTelugu(i,c){ try{ if(!oldTelugu){ let r = await fetch("https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json"); if(!r.ok) throw new Error("old fail"); oldTelugu = await r.json(); } let v = getOldVerses(oldTelugu,i,c); if(v && v.length) return v; }catch(e){} try{ let r2 = await fetch("https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json"); let d2 = await r2.json(); return getOldVerses(d2,i,c); }catch(e){ return []; } }
 async function fetchEnglish(i,c){ try{ if(!kjvData){ let r = await fetch("https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/en_kjv.json"); if(!r.ok) throw new Error("kjv fail"); kjvData = await r.json(); } let bookObj = kjvData.find(x=> (x.abbrev||"").toLowerCase()===ABBREV[i]) || kjvData[i]; if(!bookObj) return []; let chs = bookObj.chapters || []; let vlist = chs[c-1] || []; return vlist.map(v=>clean(v)); }catch(e){ return []; } }
 async function openChapter(i,c){ curBook=i; curChap=c; let b = books[i]; document.getElementById('bibleView').innerHTML = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="openBook(${i})">⬅ ${b.name} అధ్యాయాలు</button><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`; window.scrollTo(0,0); let teVerses = [], enVerses = []; if(curVersion==='te' || curVersion==='both') teVerses = await fetchTelugu(i,c); if(curVersion==='en' || curVersion==='both') enVerses = await fetchEnglish(i,c); curVersesTe = teVerses; curVersesEn = enVerses; let verses = curVersion==='en' ? enVerses : teVerses; let label = curVersion==='en' ? "✅ English - KJV" : curVersion==='both' ? "✅ తెలుగు + English" : "✅ తెలుగు"; if(!verses.length && curVersion!=='both'){ document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return; } if(curVersion==='both' && !teVerses.length && !enVerses.length){ document.getElementById('bibleView').innerHTML = `<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="back" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return; } let prev = getPrev(i,c); let next = getNext(i,c); let maxLen = Math.max(teVerses.length, enVerses.length); let html = `<div class="card"><button class="back" style="margin:0 0 10px 0" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:22px">${b.name} - ${b.eng} - ${c} అధ్యాయం</b><br><small style="color:green">${label}</small><br><div class="swipeHint">👉👈 Swipe చేయండి - అధ్యాయం మారుతుంది | వచనం నొక్కండి - సేవ్ / షేర్</div><div class="tool"><button onclick="changeFont(-2)">A- చిన్నవి</button><button onclick="changeFont(2)">A+ పెద్దవి</button><button onclick="saveBookmark(${i},${c})">🔖 బుక్ మార్క్</button><button onclick="playChapterAudio(${i},${c})">🔊 వినండి</button></div><div class="nav"><button ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు అధ్యాయం</button><button ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత అధ్యాయం ⏭️</button></div><br>`; if(curView==='para'){ html += `<div class="para">`; for(let idx=0; idx<maxLen; idx++){ let te = teVerses[idx]||"", en = enVerses[idx]||""; let ref = books[i].name + " - " + c + " : " + (idx+1); let mark = isVerseSaved(ref) ? ` <span class="mark">❤️</span>` : ``; if(curVersion==='te') html += `<span onclick="openVerse(${idx})"><b>${idx+1}</b> ${te}${mark} </span>`; else if(curVersion==='en') html += `<span onclick="openVerse(${idx})"><b>${idx+1}</b> ${en}${mark} </span>`; else html += `<span onclick="openVerse(${idx})"><b>${idx+1}</b> ${te}${mark}<br><span style="color:#555;font-size:16px">${en}</span></span><br><br>`; } html += `</div>`; } else { for(let idx=0; idx<maxLen; idx++){ let te = teVerses[idx]||"", en = enVerses[idx]||""; let ref = books[i].name + " - " + c + " : " + (idx+1); let mark = isVerseSaved(ref) ? ` <span class="mark">❤️</span>` : ``; if(curVersion==='te') html += `<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${te}${mark}</div>`; else if(curVersion==='en') html += `<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${en}${mark}</div>`; else html += `<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${te}${mark}<span class="en">${en}</span></div>`; } } html += `<div class="nav"><button ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు</button><button ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత ⏭️</button></div><br><button class="back" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`; document.getElementById('bibleView').innerHTML = html; applyFont(); localStorage.setItem('bm_last', JSON.stringify({i:i,c:c,name: books[i].name+" - "+c+" అధ్యాయం"})); setTimeout(()=>{ let el=document.getElementById('bibleView'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },100); }
 function initAudio(){ let sel = document.getElementById('audioBook'); sel.innerHTML = ""; books.forEach((b,i)=>{ sel.innerHTML += `<option value="${i}">${b.name}</option>`; }); sel.onchange = updateAudioChaps; updateAudioChaps(); }
 function updateAudioChaps(){ let bi = parseInt(document.getElementById('audioBook').value||'0'); let cs = document.getElementById('audioChap'); cs.innerHTML = ""; for(let c=1;c<=books[bi].ch;c++){ cs.innerHTML += `<option value="${c}">${c} అధ్యాయం</option>`; } }
-function stopAudio(){ try{ speechSynthesis.cancel(); }catch(e){} document.getElementById('audioStatus').innerText = "⏹️ ఆపేశాను"; }
+let audioStopped = false;
+function stopAudio(){ audioStopped = true; try{ speechSynthesis.cancel(); }catch(e){} document.getElementById('audioStatus').innerText = "⏹️ ఆపేశాను"; }
+function speakChunks(chunks, idx, bookName, chapNum){
+  if(audioStopped) return;
+  if(idx >= chunks.length){ document.getElementById('audioStatus').innerText = "✅ అయిపోయింది!"; return; }
+  document.getElementById('audioStatus').innerText = "🔊 చదువుతున్నాను... " + bookName + " - " + chapNum + " (" + (idx+1) + "/" + chunks.length + ")";
+  let ut = new SpeechSynthesisUtterance(chunks[idx]);
+  ut.lang = 'te-IN'; ut.rate = 0.9;
+  try{ let voices = speechSynthesis.getVoices(); let teVoice = voices.find(v=> (v.lang||"").toLowerCase().includes("te")); if(teVoice) ut.voice = teVoice; }catch(e){}
+  ut.onend = ()=>{ setTimeout(()=> speakChunks(chunks, idx+1, bookName, chapNum), 150); };
+  ut.onerror = ()=>{ setTimeout(()=> speakChunks(chunks, idx+1, bookName, chapNum), 300); };
+  try{ speechSynthesis.speak(ut); }catch(e){ setTimeout(()=> speakChunks(chunks, idx+1, bookName, chapNum), 300); }
+}
 async function playAudio(){ let bi = parseInt(document.getElementById('audioBook').value||'0'); let ch = parseInt(document.getElementById('audioChap').value||'1'); playChapterAudio(bi, ch); }
-async function playChapterAudio(i,c){ let isAudioPage = document.getElementById('page-audio').style.display==='block'; if(!isAudioPage){ showPage('audio', document.getElementById('btn-audio')); document.getElementById('audioBook').value = i; updateAudioChaps(); document.getElementById('audioChap').value = c; } document.getElementById('audioStatus').innerText = "⏳ వచనాలు తెస్తున్నాను..."; let te = await fetchTelugu(i,c); if(!te.length){ document.getElementById('audioStatus').innerText = "⚠️ వచనాలు రాలేదు!"; return; } document.getElementById('audioText').innerHTML = `<b>${books[i].name} - ${c} అధ్యాయం</b><br>` + te.map((t,idx)=>`<div class="v"><b>${idx+1}</b> ${t}</div>`).join(""); document.getElementById('audioStatus').innerText = "🔊 చదువుతున్నాను... " + books[i].name + " - " + c; try{ speechSynthesis.cancel(); }catch(e){} let fullText = books[i].name + " " + c + " అధ్యాయం. " + te.map((t,idx)=> (idx+1) + ". " + t).join(" "); let ut = new SpeechSynthesisUtterance(fullText); ut.lang = 'te-IN'; ut.rate = 0.9; let voices = speechSynthesis.getVoices(); let teVoice = voices.find(v=> (v.lang||"").toLowerCase().includes("te")); if(teVoice) ut.voice = teVoice; ut.onend = ()=>{ document.getElementById('audioStatus').innerText = "✅ అయిపోయింది!"; }; speechSynthesis.speak(ut); }
+async function playChapterAudio(i,c){
+  audioStopped = false;
+  let isAudioPage = document.getElementById('page-audio').style.display==='block';
+  if(!isAudioPage){ showPage('audio', document.getElementById('btn-audio')); document.getElementById('audioBook').value = i; updateAudioChaps(); document.getElementById('audioChap').value = c; }
+  document.getElementById('audioStatus').innerText = "⏳ వచనాలు తెస్తున్నాను...";
+  let te = await fetchTelugu(i,c);
+  if(!te.length){ await new Promise(r=> setTimeout(r,800)); te = await fetchTelugu(i,c); }
+  if(!te.length){ document.getElementById('audioStatus').innerText = "⚠️ వచనాలు రాలేదు! నెట్ చూసి మళ్ళీ నొక్కండి."; return; }
+  document.getElementById('audioText').innerHTML = `<b>${books[i].name} - ${c} అధ్యాయం</b><br>` + te.map((t,idx)=>`<div class="v"><b>${idx+1}</b> ${t}</div>`).join("");
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(!('speechSynthesis' in window)){ document.getElementById('audioStatus').innerText = "⚠️ ఈ ఫోన్ లో వాయిస్ లేదు - వచనాలు పైన చదవండి."; return; }
+  let fullParts = [];
+  te.forEach((t,idx)=>{ fullParts.push((idx+1) + ". " + t); });
+  let chunks = [];
+  let cur = books[i].name + " " + c + " అధ్యాయం. ";
+  fullParts.forEach(p=>{ if((cur + p).length > 600){ chunks.push(cur); cur = p + " "; } else { cur += p + " "; } });
+  if(cur.trim()) chunks.push(cur);
+  if(!chunks.length) chunks = [books[i].name + " " + c + " అధ్యాయం"];
+  speakChunks(chunks, 0, books[i].name, c);
+}
 initAudio(); renderBooks(); showHomeBookmark(); showAppsSaved();
 </script>
 </body>
-</html>
+                                   </html>
