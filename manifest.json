@@ -1,17 +1,23 @@
 {
-  "name": "BM Mahima Sannidhi Bible",
+  "name": "BM Bible - Mahima Sannidhi",
   "short_name": "BM Bible",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0A1A5C",
-  "theme_color": "#0A1A5C",
-  "description": "BM Mahima Sannidhi Bible App",
+  "background_color": "#7A0C1D",
+  "theme_color": "#7A0C1D",
   "icons": [
+    {
+      "src": "jesus.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
     {
       "src": "jesus.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
