@@ -98,7 +98,6 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #FFD54F
 <div id="homeBookmark"></div>
 <button class="home" onclick="showPage('bible',document.getElementById('btn-bible'))"><span>📖</span>బైబిల్ చదవండి</button>
 <button id="installBtn" class="installBtn" onclick="installApp()">📲 App Install చేయండి</button>
-<div id="installHint" style="text-align:center;color:#777;font-size:14px;padding:0 14px 14px">Chrome లో పైన ⋮ → Add to Home Screen నొక్కినా Install అవుతుంది.</div>
 </div>
 
 <div id="page-bible" class="page">
@@ -167,9 +166,10 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #FFD54F
 </div>
 
 <script>
+if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){ }); }); }
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; });
-async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); let r = await deferredPrompt.userChoice; deferredPrompt = null; } else { alert("📲 Install చేయడానికి:\n\nChrome లో పైన ⋮ → Add to Home Screen → Install నొక్కండి."); } }
+async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); let r = await deferredPrompt.userChoice; deferredPrompt = null; } else { alert("📲 దయచేసి 2 సెకన్లు ఆగి మళ్ళీ నొక్కండి.\n\nఅప్పటికీ రాకపోతే Chrome పైన ⋮ → Add to Home Screen నొక్కండి."); } }
 window.addEventListener('appinstalled', function(){ let b=document.getElementById('installBtn'); if(b) b.style.display='none'; });
 let curVersion = localStorage.getItem('bm_version')||'te';
 if(curVersion==='analysis') curVersion='te';
@@ -420,4 +420,4 @@ async function playChapterAudio(i,c){
 initAudio(); renderBooks(); showHomeBookmark(); showAppsSaved();
 </script>
 </body>
-</html>
+  </html>
