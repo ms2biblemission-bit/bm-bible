@@ -1,6 +1,6 @@
-// BM Bible - Offline Service Worker - v1
-const CACHE = 'bm-bible-offline-v1';
-const CORE = ['index.html','bible.html','jesus.jpg','bible-manifest.json'];
+// BM Bible - Offline Service Worker - v2
+const CACHE = 'bm-bible-offline-v2';
+const CORE = ['index.html','bible-manifest.json','jesus.jpg','bible-icon-192.png','bible-icon-512.png'];
 self.addEventListener('install', e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).catch(()=>{})).then(()=>self.skipWaiting()));
 });
@@ -9,12 +9,10 @@ self.addEventListener('activate', e=>{
 });
 self.addEventListener('fetch', e=>{
   const url = e.request.url;
-  // Bible JSON files - cache first, then network, then cache
   if(url.includes('bible.json') || url.includes('en_kjv.json') || url.includes('Bible-Database') || url.includes('bible@master')){
     e.respondWith(
       caches.open(CACHE).then(async cache=>{
         let cached = await cache.match(e.request);
-        // Network in background to update cache
         fetch(e.request).then(res=>{
           if(res && res.ok) cache.put(e.request, res.clone());
         }).catch(()=>{});
@@ -26,7 +24,6 @@ self.addEventListener('fetch', e=>{
     );
     return;
   }
-  // Other files - network first, fallback to cache
   e.respondWith(
     fetch(e.request).then(res=>{
       if(res && res.ok && e.request.method==='GET'){
