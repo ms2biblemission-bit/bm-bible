@@ -8,8 +8,8 @@
   "background_color": "#ffffff",
   "theme_color": "#1a237e",
   "icons": [
-    { "src": "/bm-bible/jesus.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/bm-bible/jesus.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/bm-bible/jesus.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "maskable" }
+    { "src": "/bm-bible/bible-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/bm-bible/bible-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/bm-bible/bible-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
