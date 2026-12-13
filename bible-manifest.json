@@ -1,15 +1,15 @@
 {
   "name": "BM Bible",
   "short_name": "BM Bible",
-  "id": "/bm-bible/",
-  "start_url": "/bm-bible/",
-  "scope": "/bm-bible/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1a237e",
   "icons": [
-    { "src": "/bm-bible/bible-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/bm-bible/bible-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/bm-bible/bible-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "bible-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "bible-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "bible-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
