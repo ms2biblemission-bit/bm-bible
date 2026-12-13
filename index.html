@@ -168,7 +168,7 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #FFD54F
 <script>
 if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){ }); }); }
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; });
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; var b=document.getElementById('installBtn'); if(b) b.style.display='block'; });
 async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); let r = await deferredPrompt.userChoice; deferredPrompt = null; } else { alert("📲 దయచేసి 2 సెకన్లు ఆగి మళ్ళీ నొక్కండి.\n\nఅప్పటికీ రాకపోతే Chrome పైన ⋮ → Add to Home Screen నొక్కండి."); } }
 window.addEventListener('appinstalled', function(){ let b=document.getElementById('installBtn'); if(b) b.style.display='none'; });
 let curVersion = localStorage.getItem('bm_version')||'te';
@@ -420,4 +420,4 @@ async function playChapterAudio(i,c){
 initAudio(); renderBooks(); showHomeBookmark(); showAppsSaved();
 </script>
 </body>
-  </html>
+</html>
