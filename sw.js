@@ -1,6 +1,16 @@
-// BM Bible - Offline Service Worker - v4
-const CACHE = 'bm-bible-offline-v4';
-const CORE = ['index.html','bible-manifest.json','jesus.jpg','bible-icon-192.png','bible-icon-512.png','bm-bible-icon-192.png','bm-bible-icon-512.png','bible.json','en_kjv.json'];
+// BM Bible - Offline Service Worker - v5
+const CACHE = 'bm-bible-offline-v5';
+const CORE = [
+  'index.html',
+  'bible-manifest.json',
+  'jesus.jpg',
+  'bible-icon-192.png',
+  'bible-icon-512.png',
+  'bm-bible-icon-192.png',
+  'bm-bible-icon-512.png',
+  'https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json',
+  'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/en_kjv.json'
+];
 self.addEventListener('install', e=>{
   e.waitUntil(caches.open(CACHE).then(async c=>{
     try { await c.add('./'); } catch (err) {}
@@ -20,14 +30,14 @@ self.addEventListener('fetch', e=>{
     e.respondWith(
       caches.open(CACHE).then(async cache=>{
         let cached = await cache.match(e.request, {ignoreSearch:true});
-        let net = fetch(e.request).then(res=>{
+        if(cached) return cached;
+        try {
+          let res = await fetch(e.request);
           if(res && res.ok) cache.put(e.request.url.split('?')[0], res.clone());
           return res;
-        }).catch(()=>null);
-        if(cached){ net.catch(()=>{}); return cached; }
-        let res = await net;
-        if(res) return res;
-        return cache.match(e.request, {ignoreSearch:true});
+        } catch (err) {
+          return cache.match(e.request, {ignoreSearch:true});
+        }
       })
     );
     return;
