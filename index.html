@@ -498,5 +498,51 @@ window.searchBook=function(q){
 };
 })();
 </script>
+<script>
+/* సెర్చ్ - మొత్తం లెక్క + మాట మందంగా + ఇంకా చూపించు */
+(function(){
+var box=document.getElementById('verseSearchResults');
+if(!box)return;
+var results=[],shown=0,word='';
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function hi(t){return t.split(word).join('<b style="color:#7A0C1D;background:#FFF3C4">'+word+'</b>');}
+window.showMoreVerses=function(){
+  var out='';
+  for(var k=shown;k<Math.min(shown+50,results.length);k++){
+    var r=results[k];
+    out+='<div class="v" onclick="openSearchedVerse('+r[0]+','+r[1]+','+r[2]+')"><b>'+books[r[0]].name+' '+r[1]+':'+r[2]+'</b><br>'+hi(r[3])+'</div>';
+  }
+  shown=Math.min(shown+50,results.length);
+  document.getElementById('srList').innerHTML+=out;
+  var btn=document.getElementById('srMore');
+  if(btn)btn.style.display=shown<results.length?'block':'none';
+};
+var oldSearch=window.searchBook;
+var timer=null;
+window.searchBook=function(q){
+  q=(q||'').trim();
+  if(q.length<3||/\d+\s*[:：]\s*\d+$/.test(q)){oldSearch(q);return;}
+  var html='';
+  books.forEach(function(b,i){if(b.name.includes(q))html+='<div class="book" onclick="openBook('+i+')">'+b.name+'<span>'+b.ch+' అధ్యాయాలు ›</span></div>';});
+  document.getElementById('bookList').innerHTML=html;
+  document.getElementById('bibleView').innerHTML='';
+  box.innerHTML='<div class="card">⏳ వాక్యాలు వెతుకుతున్నాను...</div>';
+  clearTimeout(timer);
+  timer=setTimeout(async function(){
+    try{
+      if(!oldTelugu){var r=await fetch('https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json');oldTelugu=await r.json();}
+      word=q;results=[];shown=0;
+      for(var i=0;i<books.length;i++)for(var c=1;c<=books[i].ch;c++){
+        var vs=getOldVerses(oldTelugu,i,c);
+        for(var v=0;v<vs.length;v++)if(vs[v].includes(q))results.push([i,c,v+1,vs[v]]);
+      }
+      if(!results.length){box.innerHTML='<div class="card">ఆ వాక్యం దొరకలేదు అండీ.</div>';return;}
+      box.innerHTML='<div class="card"><b>🔍 "'+q+'" - మొత్తం '+results.length+' వచనాలు</b><br><small>వచనం నొక్కితే తెరుచుకుంటుంది</small><div id="srList"></div><button id="srMore" class="back" onclick="showMoreVerses()">⬇ ఇంకా చూపించు</button></div>';
+      showMoreVerses();
+    }catch(e){box.innerHTML='<div class="card">⚠️ నెట్ స్లోగా ఉంది అండీ.</div>';}
+  },600);
+};
+})();
+</script>
 </body>
 </html>
