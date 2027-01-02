@@ -422,5 +422,81 @@ async function playChapterAudio(i,c){
 }
 initAudio(); renderBooks(); showHomeBookmark(); showAppsSaved();
 </script>
+<script>
+/* Swipe + వాక్యం సెర్చ్ సరిచేత */
+(function(){
+var pages=['home','bible','audio','apps'];
+function curPage(){for(var i=0;i<pages.length;i++){var el=document.getElementById('page-'+pages[i]);if(el&&el.style.display!=='none'&&(pages[i]==='home'||el.style.display==='block'))return pages[i];}return 'home';}
+var sx=0,sy=0;
+document.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(document.getElementById('verseModal').style.display==='flex')return;
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  var inChapter=document.getElementById('page-bible').style.display==='block'&&document.getElementById('bibleView').innerHTML&&document.getElementById('bookList').style.display==='none';
+  if(inChapter){
+    var go=dx<0?getNext(curBook,curChap):getPrev(curBook,curChap);
+    if(go)openChapter(go[0],go[1]);
+    return;
+  }
+  var idx=pages.indexOf(curPage()), n=dx<0?idx+1:idx-1;
+  if(n<0||n>=pages.length)return;
+  showPage(pages[n],document.getElementById('btn-'+pages[n]));
+},{passive:true});
+
+/* సెర్చ్ ఫలితాల బాక్స్ */
+var box=document.createElement('div');box.id='verseSearchResults';
+document.getElementById('searchBox').after(box);
+document.getElementById('searchInput').placeholder='🔍 యోహాను / యోహాను 3:16 / వాక్యం రాయండి';
+
+window.openSearchedVerse=async function(i,c,v){
+  if(curVersion==='en'||curVersion==='analysis'){curVersion='te';document.getElementById('versionSelect').value='te';}
+  document.getElementById('analysisBox').style.display='none';
+  document.getElementById('bookList').style.display='none';
+  await openChapter(i,c);
+  if(v>0)setTimeout(function(){openVerse(v-1);},300);
+};
+
+var timer=null;
+window.searchBook=function(q){
+  q=(q||'').trim();
+  clearTimeout(timer);
+  if(!q){box.innerHTML='';renderBooks();return;}
+  /* యోహాను 3:16 లాంటిది */
+  var m=q.match(/^(.+?)\s*(\d+)\s*[:：]\s*(\d+)$/);
+  var namePart=m?m[1].trim():q;
+  var bi=books.findIndex(function(b){return b.name===namePart||b.name.includes(namePart)||b.eng.toLowerCase()===namePart.toLowerCase();});
+  if(m&&bi>=0){
+    var c=Math.min(parseInt(m[2]),books[bi].ch), v=parseInt(m[3]);
+    box.innerHTML='<div class="book" onclick="openSearchedVerse('+bi+','+c+','+v+')">📖 '+books[bi].name+' '+c+':'+v+'<span>నొక్కండి ›</span></div>';
+    document.getElementById('bookList').innerHTML='';return;
+  }
+  /* పుస్తకం పేరు */
+  var html='';
+  books.forEach(function(b,i){if(b.name.includes(q)||b.eng.toLowerCase().includes(q.toLowerCase()))html+='<div class="book" onclick="openBook('+i+')">'+b.name+'<span>'+b.ch+' అధ్యాయాలు ›</span></div>';});
+  document.getElementById('bookList').innerHTML=html;
+  document.getElementById('bookList').style.display='block';
+  document.getElementById('bibleView').innerHTML='';
+  if(q.length<3){box.innerHTML='';return;}
+  box.innerHTML='<div class="card">⏳ వాక్యాలు వెతుకుతున్నాను...</div>';
+  timer=setTimeout(async function(){
+    try{
+      if(!oldTelugu){var r=await fetch('https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json');oldTelugu=await r.json();}
+      var out='',count=0;
+      for(var i=0;i<books.length&&count<50;i++){
+        for(var c=1;c<=books[i].ch&&count<50;c++){
+          var vs=getOldVerses(oldTelugu,i,c);
+          for(var v=0;v<vs.length&&count<50;v++){
+            if(vs[v].includes(q)){count++;out+='<div class="v" onclick="openSearchedVerse('+i+','+c+','+(v+1)+')"><b>'+books[i].name+' '+c+':'+(v+1)+'</b><br>'+vs[v]+'</div>';}
+          }
+        }
+      }
+      box.innerHTML=count?'<div class="card"><b>🔍 దొరికిన వచనాలు ('+count+')</b><br><small>వచనం నొక్కితే తెరుచుకుంటుంది</small>'+out+'</div>':'<div class="card">ఆ వాక్యం దొరకలేదు అండీ. ఇంకో మాట రాయండి.</div>';
+    }catch(e){box.innerHTML='<div class="card">⚠️ నెట్ స్లోగా ఉంది, మళ్ళీ రాయండి అండీ.</div>';}
+  },600);
+};
+})();
+</script>
 </body>
 </html>
